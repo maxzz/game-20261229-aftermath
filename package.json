@@ -3,19 +3,19 @@
     "private": true,
     "type": "module",
     "devDependencies": {
-        "@cloudflare/workers-types": "5.20260804.1",
         "typescript": "7.0.2",
-        "vitest": "4.1.10",
-        "wrangler": "4.118.0"
+        "vite": "7.3.1",
+        "vitest": "4.1.10"
     },
     "dependencies": {
         "gsap": "3.15.1",
         "pixi.js": "8.24.0"
     },
     "scripts": {
-        "dev": "bun run build && wrangler dev",
-        "build": "bun run typecheck && bun run scripts/build.mjs",
+        "dev": "vite",
+        "build": "bun run typecheck && vite build",
+        "preview": "vite preview",
         "test": "vitest run",
-        "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.client.json"
+        "typecheck": "tsc --noEmit"
     }
 }

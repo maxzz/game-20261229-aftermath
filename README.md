@@ -25,10 +25,10 @@ A single-player tactical dice game in the browser. TypeScript, PixiJS 8, GSAP 3.
 You need [Bun](https://bun.sh) 1.3 or newer. No accounts or keys.
 
     bun install
-    bun run dev      # builds, then serves http://localhost:8787
+    bun run dev      # serves http://localhost:5173
     bun run test     # rules tests
     bun run build    # type check, then an unminified bundle in dist/
 
-`dist/client` is a plain static site and can be hosted anywhere. After changing code, run `bun run dev` again.
+`dist` is a plain static site and can be hosted anywhere. `bun run preview` serves that build locally.
 
 In the browser console `dice.debug.state` shows the current game state.
