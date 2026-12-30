@@ -1,0 +1,17 @@
+{
+  "description": "Background music. Sound effects have no prompts: they are synthesized in src/client/audio.ts.",
+  "items": [
+    {
+      "id": "battle-music",
+      "model": "ElevenLabs Music v2.5",
+      "settings": {
+        "durationSeconds": 72,
+        "forceInstrumental": true
+      },
+      "outputs": [
+        "public/assets/music.mp3"
+      ],
+      "prompt": "Dark medieval tactical battle music for a turn-based game, designed to loop: steady low war drums at 84 bpm, bowed hurdy-gurdy drone, plucked lute ostinato in D minor, distant low choir pads, subtle chains and anvil percussion. Tense and patient rather than frantic, even energy from start to end with no intro build, no big ending, no vocals, no melody that dominates."
+    }
+  ]
+}

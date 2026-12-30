@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#101318" />
+    <link rel="icon" type="image/png" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3Mf75yw2e6o1cj8xNc3S8pcW78W/fcbe46dc-4eb9-45b4-9d3d-85bcfe4a7d3d.png" />
+    <title>Dice: Aftermath</title>
+    <meta name="description" content="Four heroes, eight twelve-sided dice, one beast. Make the best of a known roll against a threat you only half know." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dice: Aftermath" />
+    <meta property="og:description" content="Four heroes, eight twelve-sided dice, one beast. Make the best of a known roll against a threat you only half know." />
+    <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3Mf75yw2e6o1cj8xNc3S8pcW78W/193533f5-05f8-4585-be93-970da8199483.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @font-face { font-family: "Alegreya SC"; font-weight: 700; font-display: swap; src: url(/fonts/alegreya-sc-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-02FF, U+2000-22FF; }
+      @font-face { font-family: "Alegreya SC"; font-weight: 700; font-display: swap; src: url(/fonts/alegreya-sc-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Alegreya SC"; font-weight: 800; font-display: swap; src: url(/fonts/alegreya-sc-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-02FF, U+2000-22FF; }
+      @font-face { font-family: "Alegreya SC"; font-weight: 800; font-display: swap; src: url(/fonts/alegreya-sc-cyrillic-800-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(/fonts/alegreya-sans-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-02FF, U+2000-22FF; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url(/fonts/alegreya-sans-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(/fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-02FF, U+2000-22FF; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(/fonts/alegreya-sans-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url(/fonts/alegreya-sans-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-02FF, U+2000-22FF; }
+      @font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url(/fonts/alegreya-sans-cyrillic-800-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #101318; color: #f1e6cf; font-family: "Alegreya Sans", Georgia, serif; }
+      #game, #game canvas { position: fixed; inset: 0; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+      #boot { position: fixed; inset: 0; display: grid; place-content: center; gap: 18px; text-align: center; padding: 24px; }
+      #boot h1 { margin: 0; font: 800 clamp(34px, 6vw, 72px)/1 "Alegreya SC", Georgia, serif; }
+      #boot p { margin: 0; font-size: 20px; color: #b3ab99; }
+      #track { height: 6px; background: #2b323d; }
+      #progress { height: 100%; background: #ff7b2e; transform: scaleX(0); transform-origin: left; transition: transform 0.2s; }
+      #rotate { display: none; position: fixed; inset: 0; z-index: 2; place-content: center; padding: 32px; background: #101318; text-align: center; font: 700 28px/1.25 "Alegreya SC", Georgia, serif; }
+      @media (orientation: portrait) and (max-width: 900px) { #rotate { display: grid; } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="boot">
+      <h1>Dice: Aftermath</h1>
+      <div id="track"><div id="progress"></div></div>
+      <p>Lighting the braziers</p>
+    </div>
+    <div id="rotate">Turn your device sideways to play</div>
+    <noscript>Dice: Aftermath needs JavaScript.</noscript>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>

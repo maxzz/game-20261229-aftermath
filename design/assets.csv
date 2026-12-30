@@ -1,0 +1,17 @@
+id,role,type,description,size/ratio,style line ref,source
+knight,hero-base,image,armored knight with tower shield and mace,1:1,plan.md STYLE FORMULA,generate
+witch,hero-base,image,blood witch with curved ritual dagger,1:1,plan.md STYLE FORMULA,generate
+rogue,hero-base,image,hooded rogue with sword and dagger,1:1,plan.md STYLE FORMULA,generate
+cleric,hero-base,image,sea cleric with anchor staff,1:1,plan.md STYLE FORMULA,generate
+boss,boss-base,image,huge horned ruin beast,1:1,plan.md STYLE FORMULA,generate
+arena,background,image,ruined moonlit abbey courtyard,16:9,plan.md STYLE FORMULA,generate
+ability-icons,ui-icon-sheet,image,20 ability illustrations in a 5x4 grid,5:4,plan.md STYLE FORMULA,generate
+aftermath-art,card-art-sheet,image,16 aftermath illustrations in a 4x4 grid,1:1,plan.md STYLE FORMULA,generate
+status-icons,ui-icon-sheet,image,12 round status medallions in a 4x3 grid,4:3,plan.md STYLE FORMULA,generate
+panel,ui-nine-slice,image,dark iron and oak panel frame,1:1,plan.md STYLE FORMULA,generate
+hero-animations,spritesheet,spritesheet,idle attack and skill clips for each hero,1:1,plan.md STYLE FORMULA,generate
+boss-animations,spritesheet,spritesheet,idle strike and roar clips,1:1,plan.md STYLE FORMULA,generate
+sfx,sound effects,audio,synthesized at runtime with Web Audio,-,-,code
+dice,3d dice,code,dodecahedron projected and shaded at runtime,-,-,code
+portraits,ui-portraits,image,five square portraits cropped from the base renders,1:1,plan.md STYLE FORMULA,derived
+music,music-loop,audio,medieval battle loop 72 s,-,-,generate

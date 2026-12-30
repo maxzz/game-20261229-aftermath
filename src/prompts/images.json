@@ -1,0 +1,160 @@
+{
+  "description": "Still images. Files in public/assets were cropped, keyed or resized from these results.",
+  "items": [
+    {
+      "id": "knight",
+      "usedFor": "Base render: source of the animation start frame and the portrait",
+      "model": "Seedream 5.5",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "1k",
+        "background": "auto"
+      },
+      "outputs": [
+        "design/start-frames/knight.png",
+        "public/assets/portraits.webp"
+      ],
+      "prompt": "game sprite of the broad veteran knight in battered steel plate with a royal-blue tabard, closed great helm, tower shield on the front arm and flanged mace in the other hand, side view facing right, braced combat stance, single character, full body visible, centered, occupying about 60 percent of the frame height with generous empty margin on every side, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, on a solid uniform bright green #00FF00 background, no shadows cast on the background, no ground plane, no pedestal or base, nothing cropped at the edges, no text"
+    },
+    {
+      "id": "witch",
+      "usedFor": "Base render: source of the animation start frame and the portrait",
+      "model": "Seedream 5.5",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "1k",
+        "background": "auto"
+      },
+      "outputs": [
+        "design/start-frames/witch.png",
+        "public/assets/portraits.webp"
+      ],
+      "prompt": "game sprite of the gaunt blood witch in a layered crimson and black robe with bone jewelry and long dark red hair, curved ritual dagger in one hand and the other hand raised with floating blood droplets, side view facing right, poised combat stance, single character, full body visible, centered, occupying about 60 percent of the frame height with generous empty margin on every side, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, on a solid uniform bright green #00FF00 background, no shadows cast on the background, no ground plane, no pedestal or base, nothing cropped at the edges, no text"
+    },
+    {
+      "id": "rogue",
+      "usedFor": "Base render: source of the animation start frame and the portrait",
+      "model": "Seedream 5.5",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "1k",
+        "background": "auto"
+      },
+      "outputs": [
+        "design/start-frames/rogue.png",
+        "public/assets/portraits.webp"
+      ],
+      "prompt": "game sprite of the lean hooded rogue in charcoal leather with a saffron-yellow hood and scarf, long sword in the front hand and short dagger in the back hand, side view facing right, low crouched combat stance, single character, full body visible, centered, occupying about 60 percent of the frame height with generous empty margin on every side, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, on a solid uniform bright green #00FF00 background, no shadows cast on the background, no ground plane, no pedestal or base, nothing cropped at the edges, no text"
+    },
+    {
+      "id": "cleric",
+      "usedFor": "Base render: source of the animation start frame and the portrait",
+      "model": "Seedream 5.5",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "1k",
+        "background": "auto"
+      },
+      "outputs": [
+        "design/start-frames/cleric.png",
+        "public/assets/portraits.webp"
+      ],
+      "prompt": "game sprite of the sea cleric woman in teal and pearl-white robes with barnacled brass pauldrons and braided white hair, holding a tall staff topped with a ship anchor and hanging lantern, side view facing right, steady combat stance, single character, full body visible, centered, occupying about 60 percent of the frame height with generous empty margin on every side, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, on a solid uniform bright magenta #FF00FF background, no shadows cast on the background, no ground plane, no pedestal or base, nothing cropped at the edges, no text"
+    },
+    {
+      "id": "boss",
+      "usedFor": "Base render: source of the animation start frame and the portrait",
+      "model": "Seedream 5.5",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "1k",
+        "background": "auto"
+      },
+      "outputs": [
+        "design/start-frames/boss.png",
+        "public/assets/portraits.webp"
+      ],
+      "prompt": "game sprite of the colossal horned ruin beast, hulking bull-like quadruped with charcoal fur, cracked stone plates on the shoulders, huge broken bone horns, clawed forelegs and ember-orange light glowing in its cracks and eyes, side view facing left, threatening stance, single character, full body visible, centered, occupying about 70 percent of the frame height with generous empty margin on every side, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, on a solid uniform bright green #00FF00 background, no shadows cast on the background, no ground plane, no pedestal or base, nothing cropped at the edges, no text"
+    },
+    {
+      "id": "arena",
+      "usedFor": "Battle background",
+      "model": "Nano Banana 3",
+      "settings": {
+        "aspectRatio": "16:9",
+        "resolution": "2k",
+        "background": "auto",
+        "outputFormat": "png",
+        "thinkingLevel": "medium"
+      },
+      "outputs": [
+        "public/assets/arena.webp"
+      ],
+      "prompt": "game background of the ruined moonlit abbey courtyard arena with broken gothic arches, toppled pillars, iron braziers and a wide flat flagstone floor filling the lower half, wide establishing view, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, no characters, no UI elements, slightly muted detail so foreground game elements stay readable, soft depth layering, no text"
+    },
+    {
+      "id": "ability-icons",
+      "usedFor": "20 ability illustrations, 5 x 4, in the order of ABILITIES in src/game/data.ts",
+      "model": "Nano Banana 3",
+      "settings": {
+        "aspectRatio": "5:4",
+        "resolution": "2k",
+        "background": "auto",
+        "outputFormat": "png",
+        "thinkingLevel": "medium"
+      },
+      "outputs": [
+        "public/assets/abilities.webp"
+      ],
+      "prompt": "game UI icon sheet: a precise grid of exactly 20 square ability illustrations, 5 columns and 4 rows, all cells the same size, touching edge to edge with no gutters, no borders and no labels, each cell a single bold centered subject on a very dark slate background. In reading order: 1. tower shield slamming forward; 2. old playing card burning to ash in an armored fist; 3. gauntlet snapping a beast's claw; 4. flanged mace smashing cracked stone; 5. armored knight kneeling behind a planted shield with a warm glow; 6. ritual dagger cutting an open palm; 7. stream of blood arcing from a hand into a beast; 8. glowing red eye above a fan of face-down cards; 9. chalice overflowing with blood and red light; 10. crimson wound closing with golden thread; 11. dagger pointing at a glowing weak spot in stone hide; 12. dagger twisted deep into a wound; 13. quick low dagger slash with a yellow trail; 14. long sword plunging downward from above; 15. hooded figure watching from shadow with two dice; 16. ocean undertow pulling dark chains into a sea shell; 17. gentle turquoise wave washing over two hands; 18. sea-water drops falling from a brass bowl; 19. giant anchor crashing down through deep water; 20. kneeling cleric with black smoke lifting away into light. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, no text, no numbers, no letters"
+    },
+    {
+      "id": "aftermath-art",
+      "usedFor": "16 Aftermath card illustrations, 4 x 4, in the order of CARD_KINDS in src/game/data.ts",
+      "model": "Nano Banana 3",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "2k",
+        "background": "auto",
+        "outputFormat": "png",
+        "thinkingLevel": "medium"
+      },
+      "outputs": [
+        "public/assets/aftermath.webp"
+      ],
+      "prompt": "game card art sheet: a precise grid of exactly 16 square illustrations, 4 columns and 4 rows, all cells the same size, touching edge to edge with no gutters, no borders and no labels, each cell a single bold centered subject. In reading order: 1. cloaked hero rolling clear of a charging horn; 2. boots planted firmly on flagstone; 3. hero tripping over rubble; 4. hero thrown against a stone wall; 5. burst of dark red blood droplets; 6. stone pillar toppling onto a shield; 7. beating heart glowing teal; 8. broken beast fang lying in a hand; 9. torn chainmail and split leather; 10. deep claw gashes across armor dripping red; 11. sickly wound with green glow; 12. calm armored face lit by a candle; 13. trembling hand dropping a sword; 14. terrified eyes in darkness; 15. fist clenched over a red glowing chest; 16. shockwave rings bursting from a roaring maw. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, no text, no numbers, no letters"
+    },
+    {
+      "id": "status-icons",
+      "usedFor": "12 status medallions, 4 x 3, in the order of STATUS_ORDER in src/client/assets.ts",
+      "model": "Nano Banana 3",
+      "settings": {
+        "aspectRatio": "4:3",
+        "resolution": "2k",
+        "background": "auto",
+        "outputFormat": "png",
+        "thinkingLevel": "medium"
+      },
+      "outputs": [
+        "public/assets/status.webp"
+      ],
+      "prompt": "game UI icon sheet: a precise grid of exactly 12 round embossed metal medallions, 4 columns and 3 rows, all the same size, each centered in an equal square cell on a flat pure black background, one simple bold symbol per medallion readable at very small size. In reading order: 1. crimson blood drop; 2. turquoise wave curl; 3. cracked purple boot; 4. split grey shield with orange crack; 5. golden all-seeing eye; 6. pale blue dizzy spiral; 7. orange target crosshair; 8. flaming ember skull; 9. dark iron chains around a shell; 10. silver crossed blades; 11. snapped claw; 12. green healing salve jar. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, no text, no numbers, no letters"
+    },
+    {
+      "id": "panel",
+      "usedFor": "Nine-slice frame for windows and panels",
+      "model": "Nano Banana 3",
+      "settings": {
+        "aspectRatio": "1:1",
+        "resolution": "1k",
+        "background": "auto",
+        "outputFormat": "png",
+        "thinkingLevel": "medium"
+      },
+      "outputs": [
+        "public/assets/frame.webp"
+      ],
+      "prompt": "game UI element: square empty panel frame of dark oak and blackened iron with small bronze corner brackets, thin even border, completely plain smooth dark slate interior, perfectly symmetrical, seen exactly from the front, filling the frame to its edges, single element, centered, Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets, crisp edges, no text, no ornament in the middle"
+    }
+  ]
+}

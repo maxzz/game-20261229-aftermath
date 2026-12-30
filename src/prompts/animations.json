@@ -1,0 +1,305 @@
+{
+  "description": "Character animation clips. The background was removed and selected frames were packed into one sprite sheet per character: the .webp holds the frames, the .json their positions, speed and impact frame.",
+  "items": [
+    {
+      "id": "knight-idle",
+      "character": "knight",
+      "clip": "idle",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/knight.png",
+      "endImage": "design/start-frames/knight.png",
+      "outputs": [
+        "public/assets/knight.webp",
+        "public/assets/knight.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The armored knight from the start image breathes slowly in a braced guard: shoulders rise and fall, the cape sways gently, the mace dips slightly and returns. Calm, continuous, looping. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "knight-attack",
+      "character": "knight",
+      "clip": "attack",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/knight.png",
+      "endImage": "design/start-frames/knight.png",
+      "outputs": [
+        "public/assets/knight.webp",
+        "public/assets/knight.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The armored knight from the start image winds the mace back over the shoulder for half a second, then smashes it forward and down to the right in one heavy fast arc with the torso twisting into the blow, holds the impact pose briefly, then returns to the guard. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "knight-cast",
+      "character": "knight",
+      "clip": "cast",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/knight.png",
+      "endImage": "design/start-frames/knight.png",
+      "outputs": [
+        "public/assets/knight.webp",
+        "public/assets/knight.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The armored knight from the start image plants the shield firmly in front, lowers behind it, raises the mace high in a commanding salute, holds for a moment, then returns to the guard. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "witch-idle",
+      "character": "witch",
+      "clip": "idle",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/witch.png",
+      "endImage": "design/start-frames/witch.png",
+      "outputs": [
+        "public/assets/witch.webp",
+        "public/assets/witch.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The blood witch from the start image breathes slowly while the blood droplets hover and bob above the raised palm, hair and torn robe drifting gently. Calm, continuous, looping. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "witch-attack",
+      "character": "witch",
+      "clip": "attack",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/witch.png",
+      "endImage": "design/start-frames/witch.png",
+      "outputs": [
+        "public/assets/witch.webp",
+        "public/assets/witch.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The blood witch from the start image draws the ritual dagger back, then slashes it forward to the right in one fast rising arc trailing a short ribbon of red blood, holds the end of the slash briefly, then returns to the starting pose. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "witch-cast",
+      "character": "witch",
+      "clip": "cast",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/witch.png",
+      "endImage": "design/start-frames/witch.png",
+      "outputs": [
+        "public/assets/witch.webp",
+        "public/assets/witch.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The blood witch from the start image pulls the raised hand to the chest, gathers the droplets into a swirling red sphere, then thrusts the open palm forward to the right with the hair and robe blown back, then returns to the starting pose. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "rogue-idle",
+      "character": "rogue",
+      "clip": "idle",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/rogue.png",
+      "endImage": "design/start-frames/rogue.png",
+      "outputs": [
+        "public/assets/rogue.webp",
+        "public/assets/rogue.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The hooded rogue from the start image shifts weight in a low crouch, breathing, blades swaying slightly, the scarf waving gently behind. Calm, continuous, looping. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "rogue-attack",
+      "character": "rogue",
+      "clip": "attack",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/rogue.png",
+      "endImage": "design/start-frames/rogue.png",
+      "outputs": [
+        "public/assets/rogue.webp",
+        "public/assets/rogue.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The hooded rogue from the start image coils back, then lunges forward to the right with a fast sword thrust followed instantly by a short dagger slash, holds the end of the slash briefly, then returns to the crouch. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "rogue-cast",
+      "character": "rogue",
+      "clip": "cast",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/rogue.png",
+      "endImage": "design/start-frames/rogue.png",
+      "outputs": [
+        "public/assets/rogue.webp",
+        "public/assets/rogue.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The hooded rogue from the start image straightens slightly, twirls the dagger once around the fingers, lowers the hooded head and crosses both blades before the chest, then returns to the crouch. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "cleric-idle",
+      "character": "cleric",
+      "clip": "idle",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/cleric.png",
+      "endImage": "design/start-frames/cleric.png",
+      "outputs": [
+        "public/assets/cleric.webp",
+        "public/assets/cleric.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The sea cleric from the start image breathes slowly, braids and robe drifting as if underwater, the lantern swinging gently on its chain. Calm, continuous, looping. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "cleric-attack",
+      "character": "cleric",
+      "clip": "attack",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/cleric.png",
+      "endImage": "design/start-frames/cleric.png",
+      "outputs": [
+        "public/assets/cleric.webp",
+        "public/assets/cleric.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The sea cleric from the start image lifts the anchor staff with both hands, then swings the anchor head forward and down to the right in one heavy arc, holds the impact briefly, then returns to the starting pose. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "cleric-cast",
+      "character": "cleric",
+      "clip": "cast",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/cleric.png",
+      "endImage": "design/start-frames/cleric.png",
+      "outputs": [
+        "public/assets/cleric.webp",
+        "public/assets/cleric.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The sea cleric from the start image raises the staff straight up while the free hand opens forward, the lantern flares brighter and the robes billow, holds for a moment, then returns to the starting pose. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing right in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "boss-idle",
+      "character": "boss",
+      "clip": "idle",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/boss.png",
+      "endImage": "design/start-frames/boss.png",
+      "outputs": [
+        "public/assets/boss.webp",
+        "public/assets/boss.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The horned beast from the start image breathes heavily, flanks heaving, the head sways slightly, the mane and tail move, the ember cracks pulse. Slow, continuous, looping. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing left in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "boss-attack",
+      "character": "boss",
+      "clip": "attack",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/boss.png",
+      "endImage": "design/start-frames/boss.png",
+      "outputs": [
+        "public/assets/boss.webp",
+        "public/assets/boss.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The horned beast from the start image lowers the head and scrapes the ground once with a front hoof, then drives the horns forward and up to the left in one violent goring thrust, then settles back to the starting stance. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing left in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    },
+    {
+      "id": "boss-roar",
+      "character": "boss",
+      "clip": "roar",
+      "model": "Seedance 2.6",
+      "settings": {
+        "mode": "omni_reference",
+        "aspectRatio": "1:1",
+        "resolution": "720p",
+        "durationSeconds": 4,
+        "generateAudio": false
+      },
+      "startImage": "design/start-frames/boss.png",
+      "endImage": "design/start-frames/boss.png",
+      "outputs": [
+        "public/assets/boss.webp",
+        "public/assets/boss.json"
+      ],
+      "prompt": "Game sprite animation, single continuous shot, locked static camera, no zoom, no cut. The horned beast from the start image lifts the head high, opens the jaws wide in a long roar with the mane shaking and the ember cracks flaring bright, then settles back to the starting stance. The feet stay planted on the same spot, the whole body and weapons stay inside the frame, always facing left in side view. The clip begins and ends in exactly the same pose. The background remains one completely flat uniform solid color the whole time: no floor, no shadow, no smoke, no light spill, no added objects or characters. Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life, with physically based worn steel, leather, cloth and bone; chunky exaggerated silhouettes with softly beveled edges and no outlines; environment in cold slate stone and moss-dark shadow, heroes in saturated heraldic colors contrasting the surroundings, danger marked with ember-orange glow; warm torchlight key with cool moonlit rim, grave but adventurous mood; high contrast between game elements and backgrounds, clean readable silhouettes, consistent side-view perspective across all assets"
+    }
+  ]
+}

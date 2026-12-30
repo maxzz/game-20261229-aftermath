@@ -1,0 +1,58 @@
+import { BOSS } from "../game/data";
+import { bossHitDamage } from "../game/rules";
+import type { BossActionId, GameState, Tier } from "../game/types";
+import { en } from "./en";
+import { ru } from "./ru";
+import type { ErrorKey, Strings, UiKey } from "./strings";
+
+// ── Language ──────────────────────────────────────────────────────────────────
+
+export type Lang = "en" | "ru";
+const TABLES: Record<Lang, Strings> = { en, ru };
+
+let current: Lang = "en";
+
+export function setLang(lang: Lang): void {
+    current = lang;
+    if (typeof document !== "undefined") {
+        document.documentElement.lang = lang;
+    }
+}
+export const getLang = (): Lang => current;
+
+// ── Strings ──────────────────────────────────────────────────────────────────
+
+/** The active string table. */
+export const S = (): Strings => TABLES[current];
+
+/** A UI string with `{name}` placeholders filled in. */
+export function ui(key: UiKey, params: Record<string, string | number> = {}): string {
+    return S().ui[key].replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? ""));
+}
+
+export function errorText(code: string): string {
+    return S().errors[code as ErrorKey] ?? code;
+}
+
+// ── Descriptions ─────────────────────────────────────────────────────────────
+
+export function describeTier(tier: Tier): string {
+    return tier.effects.map(
+        (e) => S().effect(e)
+    ).join(" ");
+}
+
+export const rangeText = (tier: Tier): string => `${tier.min}–${tier.max}`;
+
+/** Boss action text with the real numbers, after Fury and Stagger. */
+export function describeIntent(state: GameState, action: BossActionId): { main: string; rider: string; } {
+    const hit = (base: number) => bossHitDamage(state, base);
+
+    const numbers = {
+        charge: { all: hit(BOSS.charge.damageAll), bleed: BOSS.charge.bleedAll, trample: hit(BOSS.charge.trample) },
+        rend: { prey: hit(BOSS.rend.damagePrey), bleed: BOSS.rend.bleedPrey, others: hit(BOSS.rend.damageOthers) },
+        roar: { all: hit(BOSS.roar.damageAll), frenzy: BOSS.roar.frenzy },
+    }[action] as Record<string, number>;
+
+    return { main: S().actionText[action](numbers), rider: S().riderText[action](numbers) };
+}

@@ -1,0 +1,35 @@
+{
+  "description": "Cover and icon used when the page is shared. The game itself does not need them; src/app-meta.json and public/index.html link to the finished files. The title on the cover was added afterwards, not generated.",
+  "items": [
+    {
+      "id": "cover-scene",
+      "usedFor": "Cover art. Generated twice with this prompt; the second result was used",
+      "model": "GPT Image 2.6",
+      "settings": {
+        "aspectRatio": "3:2",
+        "quality": "medium",
+        "resolution": "2k",
+        "outputFormat": "png"
+      },
+      "outputs": [
+        "og_image_url and marketplace_cover_url in src/app-meta.json"
+      ],
+      "prompt": "Premium stylized 3D render, like a hand-sculpted medieval tabletop miniature brought to life. On the right side a colossal horned bull-like ruin beast with charcoal fur, cracked slate plates and ember-orange glowing cracks charges through a ruined moonlit gothic abbey courtyard; in front of its horns a giant blue twelve-sided die tumbles through the air throwing sparks, and a small armored knight in a royal-blue tabard braces behind a heater shield at the lower right. Broken arches, iron braziers and flying flagstone chips fill the frame. The left half stays open as calm dark slate-blue night sky and stone wall. Palette of slate blue, ember orange and warm bone. Warm torch key light, cool moon rim light, low heroic camera angle, wide lens. No letters or symbols on the die faces. Full-bleed 3:2 landscape composition, edge-to-edge, filling the entire canvas — NO border, NO frame, NO rounded capsule, NO corner dots. Premium commercial key visual with real stopping power: one hero object large and instantly readable at thumbnail size, dramatic directional light with crisp deep shadows, strong light-dark contrast, a single accent colour that stands apart. Keep the palette exactly as described, do not add colours or brighten it. No flat even lighting. IMPORTANT: absolutely no text, no letters, no logos, no captions, no UI, no watermarks anywhere in the image."
+    },
+    {
+      "id": "icon",
+      "usedFor": "Browser tab icon",
+      "model": "GPT Image 2.6",
+      "settings": {
+        "aspectRatio": "1:1",
+        "quality": "medium",
+        "resolution": "2k",
+        "outputFormat": "png"
+      },
+      "outputs": [
+        "favicon_url in src/app-meta.json"
+      ],
+      "prompt": "Premium mobile app icon artwork: a hyper-realistic, playful 3D render in a glossy toy-commercial style. A single hero object fills the square: a chunky royal-blue twelve-sided die with bronze edges and two broken bone bull horns growing from it, ember-orange light glowing from a crack in the die, no numbers or letters. Extreme close-up — the object occupies about 80% of the frame with a bold simple silhouette, chunky rounded forms, and minimal fine detail, clearly readable even as a tiny thumbnail. Background: simple dark slate-blue gradient with soft ember glow behind the object. Dramatic cinematic lighting, strong specular highlights and reflections on the object, punchy contrast, crisp studio-quality render. NO text, NO letters, NO logo, NO watermark, NO border, NO rounded-corner mask, NO small scattered elements — full-bleed square composition."
+    }
+  ]
+}

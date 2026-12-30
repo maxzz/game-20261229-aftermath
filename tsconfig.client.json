@@ -1,0 +1,19 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "lib": [
+            "es2023",
+            "dom",
+            "dom.iterable"
+        ],
+        "types": [],
+        // Optional action fields may be passed as undefined.
+        "exactOptionalPropertyTypes": false
+    },
+    "include": [
+        "src/client",
+        "src/game",
+        "src/i18n",
+        "tests"
+    ]
+}
