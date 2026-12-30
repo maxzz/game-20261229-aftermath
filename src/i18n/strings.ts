@@ -29,7 +29,8 @@ export interface Strings {
     heroes: Record<HeroId, { name: string; role: string; passive: string; }>;
     specs: Record<HeroId, [string, string]>;
     abilities: Record<AbilityId, string>;
-    statuses: Record<StatusId, { name: string; text: string; }>;
+    /** `forms` lists inflected spellings of the name that appear in descriptions. */
+    statuses: Record<StatusId, { name: string; text: string; forms?: string[]; }>;
     bossName: string;
     actions: Record<BossActionId, { name: string; rider: string; }>;
     actionText: Record<BossActionId, (n: Numbers) => string>;

@@ -10,7 +10,7 @@ import { abilityCard, fitText } from "./abilityCard";
 import { art } from "./assets";
 import { DieView } from "./die";
 import { clear, COLORS, fitWidth, HERO_COLORS, label, mixColor, panel, view } from "./theme";
-import { Button } from "./widgets";
+import { Button, type Tooltip } from "./widgets";
 
 export interface PanelCallbacks {
     onDie(id: number): void;
@@ -28,7 +28,7 @@ export class CommandPanel extends Container {
     private cards: { ability: AbilityId; box: Container; area: Rectangle; }[] = [];
     private drag: { id: number; startX: number; startY: number; moved: boolean; } | null = null;
 
-    constructor(private readonly callbacks: PanelCallbacks) {
+    constructor(private readonly tooltip: Tooltip, private readonly callbacks: PanelCallbacks) {
         super();
         this.y = view.h - view.panelHeight;
         this.addChild(panel(view.w, view.panelHeight, { border: 0.4, alpha: 0.97 }), this.content);
@@ -107,7 +107,7 @@ export class CommandPanel extends Container {
             (ability, index) => {
                 const used = hero.usedAbilities.includes(ability.id);
                 const card = abilityCard({
-                    state, hero: hero.id, ability: ability.id, width, height, used, condensed: view.compact,
+                    state, hero: hero.id, ability: ability.id, width, height, used, condensed: view.compact, tooltip: this.tooltip,
                     die: die && !discarding ? die.value : null,
                     preview: die && !discarding && !used ? previewAbility(state, die.id, ability.id) : null,
                 });
@@ -127,8 +127,9 @@ export class CommandPanel extends Container {
                 }
                 box.eventMode = "static";
                 box.cursor = "pointer";
-                box.on("pointerover", () => gsap.to(box, { y: 19 + height / 2 - 7, duration: 0.12, overwrite: true }));
-                box.on("pointerout", () => !box.destroyed && gsap.to(box, { y: 19 + height / 2, duration: 0.12, overwrite: true }));
+                // Enter and leave, not over and out: those also fire when moving between the status words inside the card.
+                box.on("pointerenter", () => gsap.to(box, { y: 19 + height / 2 - 7, duration: 0.12, overwrite: true }));
+                box.on("pointerleave", () => !box.destroyed && gsap.to(box, { y: 19 + height / 2, duration: 0.12, overwrite: true }));
                 box.on("pointertap", () => this.callbacks.onAbility(ability.id));
             }
         );

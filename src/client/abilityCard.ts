@@ -1,13 +1,13 @@
 /** Ability cards: used in the command panel, on the hero sheet and in the camp. */
 
-import { Container, Graphics, Sprite, type Text } from "pixi.js";
+import { CanvasTextMetrics, Container, Graphics, Rectangle, Sprite, type Text } from "pixi.js";
 import { UPGRADE_BY_ID } from "../game/data";
 import { tierIndexFor, tiersOf, type AbilityPreview } from "../game/rules";
 import type { AbilityId, GameState, HeroId, Tier } from "../game/types";
-import { describeTier, rangeText, S, ui } from "../i18n";
+import { describeTier, findStatuses, rangeText, S, ui } from "../i18n";
 import { art } from "./assets";
 import { COLORS, fitWidth, HERO_COLORS, label, mixColor } from "./theme";
-import { plate } from "./widgets";
+import { plate, type Tooltip } from "./widgets";
 
 /** The largest text size between `max` and `min` that fits the box. */
 export function fitText(text: string, width: number, height: number, max: number, min: number, color: number): Text {
@@ -20,8 +20,41 @@ export function fitText(text: string, width: number, height: number, max: number
     }
 }
 
+/** Underlines every status named in a placed, unscaled, left-aligned text and explains it on mouse hover. */
+function statusMarks(text: Text, color: number, tooltip: Tooltip): Container {
+    const marks = new Container();
+    marks.position.copyFrom(text.position);
+    const { lines, lineHeight, fontProperties } = CanvasTextMetrics.measureText(text.text, text.style);
+    const widthOf = (part: string) => part ? CanvasTextMetrics.measureText(part, text.style, undefined, false).width : 0;
+    const baseline = fontProperties.ascent + Math.max(0, (lineHeight - fontProperties.fontSize) / 2);
+    // Status names are single words, so wrapping never splits one between lines.
+    lines.forEach(
+        (line, row) => {
+            for (const { id, start, end } of findStatuses(line)) {
+                const x = widthOf(line.slice(0, start));
+                const width = widthOf(line.slice(0, end)) - x;
+                const height = Math.max(lineHeight, baseline + 3.5);
+                // The invisible box makes the bounds cover the word, so the tooltip opens beside it and not on top.
+                const mark = new Graphics().rect(0, 0, width, height).fill({ color, alpha: 0 })
+                    .rect(0, baseline + 2, width, 1.5).fill(color);
+                mark.position.set(x, row * lineHeight);
+                mark.hitArea = new Rectangle(0, 0, width, height);
+                mark.cursor = "help";
+                tooltip.bind(mark, () => {
+                    const status = S().statuses[id];
+                    return { title: status.name, text: status.text };
+                }, true);
+                marks.addChild(mark);
+            }
+        }
+    );
+    return marks;
+}
+
 /** Rows "1–6  effect text", with the row matching the chosen die highlighted. */
-export function tierRows(tiers: Tier[], width: number, height: number, active: number | null, maxSize: number): Container {
+export function tierRows(
+    tiers: Tier[], width: number, height: number, active: number | null, maxSize: number, tooltip?: Tooltip,
+): Container {
     const rows = new Container();
     const gap = 5;
     const rowHeight = (height - gap * (tiers.length - 1)) / tiers.length;
@@ -43,6 +76,9 @@ export function tierRows(tiers: Tier[], width: number, height: number, active: n
             const text = fitText(describeTier(tier), width - rangeWidth - 8, rowHeight - 4, maxSize, 11, COLORS.parchment);
             text.position.set(rangeWidth, (rowHeight - text.height) / 2);
             row.addChild(range, text);
+            if (tooltip) {
+                row.addChild(statusMarks(text, COLORS.parchment, tooltip));
+            }
             row.alpha = dim ? 0.42 : 1;
             rows.addChild(row);
         }
@@ -62,6 +98,8 @@ interface AbilityCardOptions {
     used: boolean;
     /** Small screens: show only the tier the die activates, in large type. */
     condensed: boolean;
+    /** When given, statuses named in the text are underlined and explained on hover. */
+    tooltip?: Tooltip;
 }
 
 export function abilityCard(o: AbilityCardOptions): Container {
@@ -130,8 +168,11 @@ export function abilityCard(o: AbilityCardOptions): Container {
         const text = fitText(describeTier(tiers[active]!), w - pad * 2, bodyHeight - 24, 23, 15, COLORS.parchment);
         text.position.set(pad, top + 22);
         card.addChild(chips, text);
+        if (o.tooltip) {
+            card.addChild(statusMarks(text, COLORS.parchment, o.tooltip));
+        }
     } else {
-        const rows = tierRows(tiers, w - pad * 2, bodyHeight, active, 17);
+        const rows = tierRows(tiers, w - pad * 2, bodyHeight, active, 17, o.tooltip);
         rows.position.set(pad, top);
         card.addChild(rows);
     }
