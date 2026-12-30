@@ -4,11 +4,11 @@
         "module": "preserve",
         "moduleResolution": "bundler",
         "lib": [
-            "es2022"
+            "es2023",
+            "dom",
+            "dom.iterable"
         ],
-        "types": [
-            "@cloudflare/workers-types"
-        ],
+        "types": [],
         // Non-negotiable: strict null checks alone remove a whole class of runtime
         // bugs, and this code handles input from untrusted clients.
         "strict": true,
@@ -16,7 +16,8 @@
         "noImplicitOverride": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
-        "exactOptionalPropertyTypes": true,
+        // Optional action fields may be passed as undefined.
+        "exactOptionalPropertyTypes": false,
         "verbatimModuleSyntax": true,
         "allowJs": false,
         "noEmit": true,
@@ -24,9 +25,10 @@
         "isolatedModules": true,
         "forceConsistentCasingInFileNames": true
     },
-    // The Worker only. The game itself is checked by tsconfig.client.json, which knows the DOM.
     "include": [
-        "src/worker.ts",
-        "src/env.ts"
+        "src/client",
+        "src/game",
+        "src/i18n",
+        "tests"
     ]
 }
