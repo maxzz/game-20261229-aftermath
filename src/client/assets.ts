@@ -4,6 +4,7 @@ import { Assets, Rectangle, Texture } from "pixi.js";
 import { ABILITIES, CARD_KINDS } from "../game/data";
 import type { AbilityId, CardKind, HeroId } from "../game/types";
 import type { StatusId } from "../i18n/strings";
+import { assetUrl } from "./assetUrl";
 
 export type ActorId = HeroId | "boss";
 export type ClipName = "idle" | "attack" | "cast" | "roar";
@@ -133,11 +134,11 @@ export async function loadArt(onProgress: (share: number) => void): Promise<void
     };
     const textures = Object.fromEntries(
         await Promise.all(images.map(
-            async (name) => [name, await load<Texture>(`/assets/${name}.webp`)] as const
+            async (name) => [name, await load<Texture>(assetUrl(`assets/${name}.webp`))] as const
         )),
     ) as Record<string, Texture>;
     const sheets = await Promise.all(ACTORS.map(
-        (id) => load<ActorSheet>(`/assets/${id}.json`)
+        (id) => load<ActorSheet>(assetUrl(`assets/${id}.json`))
     ));
 
     art.arena = textures.arena!;

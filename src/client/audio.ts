@@ -1,5 +1,7 @@
 /** Sound effects are synthesized with Web Audio; only the music is a file. */
 
+import { assetUrl } from "./assetUrl";
+
 export type Sound =
     | "click" | "die" | "slash" | "hit" | "heavy" | "cast" | "heal" | "card" | "reveal" | "burn"
     | "bleed" | "roar" | "stagger" | "fall" | "win" | "lose" | "turn";
@@ -93,7 +95,7 @@ class AudioEngine {
         this.music.loop = true;
         this.music.volume = 0.32;
         this.music.preload = "none";
-        this.music.src = "/assets/music.mp3";
+        this.music.src = assetUrl("assets/music.mp3");
         document.addEventListener("visibilitychange", () => this.refresh());
     }
 
