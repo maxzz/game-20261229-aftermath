@@ -84,7 +84,7 @@ function startOfHunt(current: GameState | null, hunt: Hunt, start: RunStart): Ga
     }
     // Cubes already placed are kept. A camp that was skipped places the first cube on offer.
     const placed = state.upgrades;
-    const cubes = (stage: 1 | 2) => HERO_IDS.map(
+    const cubes = (stage: 1 | 2) => state.order.map(
         (hero) => placed.find(
             (id) => UPGRADE_BY_ID[id]?.stage === stage && UPGRADE_BY_ID[id].hero === hero
         ) ?? upgradeChoices(stage, hero)[0]!.id
@@ -134,7 +134,7 @@ export function stateFor(screen: ScreenId, current: GameState | null, start: Run
         case "defeat": {
             state.phase = "defeat";
             state.fates = [];
-            for (const id of HERO_IDS) {
+            for (const id of state.order) {
                 Object.assign(state.heroes[id], FALLEN);
             }
             break;

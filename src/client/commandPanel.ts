@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { Container, Graphics, Rectangle, Sprite, type FederatedPointerEvent } from "pixi.js";
-import { HERO_IDS } from "../game/data";
 import { abilitiesOf, activeHeroId, forecast, mustDiscard, previewAbility } from "../game/rules";
 import type { AbilityId, GameState, HeroState } from "../game/types";
 import { S, ui } from "../i18n";
@@ -218,33 +217,29 @@ export class CommandPanel extends Container {
     private buildSummary(state: GameState): void {
         const predictions = forecast(state);
         const columnWidth = Math.min(284, (view.w - 420) / 4);
-        HERO_IDS
-            .map(
-                (_, i) => state.order[i]!
-            )
-            .forEach(
-                (id, index) => {
-                    const hero = state.heroes[id];
-                    const x = 26 + index * columnWidth;
-                    const portrait = new Sprite(art.portraits[id]);
-                    portrait.setSize(104);
-                    portrait.position.set(x + (columnWidth - 104) / 2, 30);
-                    portrait.alpha = hero.fallen ? 0.35 : 1;
-                    const name = label(S().heroes[id].name, 22, { font: "head" });
-                    name.anchor.set(0.5, 0);
-                    name.position.set(x + columnWidth / 2, 142);
-                    const next = predictions[id];
-                    const text = hero.fallen ? ui("fallen") : `${hero.hp} → ${next.hp}`;
-                    const health = label(text, 34, {
-                        weight: "800", color: hero.fallen ? COLORS.muted : next.falls ? COLORS.blood : next.hp < hero.hp ? 0xffc49a : COLORS.heal,
-                    });
-                    health.anchor.set(0.5, 0);
-                    health.position.set(x + columnWidth / 2, 170);
-                    const frame = new Graphics().rect(portrait.x, portrait.y, 104, 104)
-                        .stroke({ width: 3, color: next.falls ? COLORS.blood : HERO_COLORS[id] });
-                    this.content.addChild(portrait, frame, name, health);
-                }
-            );
+        state.order.forEach(
+            (id, index) => {
+                const hero = state.heroes[id];
+                const x = 26 + index * columnWidth;
+                const portrait = new Sprite(art.portraits[id]);
+                portrait.setSize(104);
+                portrait.position.set(x + (columnWidth - 104) / 2, 30);
+                portrait.alpha = hero.fallen ? 0.35 : 1;
+                const name = label(S().heroes[id].name, 22, { font: "head" });
+                name.anchor.set(0.5, 0);
+                name.position.set(x + columnWidth / 2, 142);
+                const next = predictions[id];
+                const text = hero.fallen ? ui("fallen") : `${hero.hp} → ${next.hp}`;
+                const health = label(text, 34, {
+                    weight: "800", color: hero.fallen ? COLORS.muted : next.falls ? COLORS.blood : next.hp < hero.hp ? 0xffc49a : COLORS.heal,
+                });
+                health.anchor.set(0.5, 0);
+                health.position.set(x + columnWidth / 2, 170);
+                const frame = new Graphics().rect(portrait.x, portrait.y, 104, 104)
+                    .stroke({ width: 3, color: next.falls ? COLORS.blood : HERO_COLORS[id] });
+                this.content.addChild(portrait, frame, name, health);
+            }
+        );
         const x = view.w - 200;
         const face = new Button({ width: 330, height: 84, text: ui("faceBoss"), size: 31, primary: true, onTap: this.callbacks.onFaceBoss });
         const treat = new Button({

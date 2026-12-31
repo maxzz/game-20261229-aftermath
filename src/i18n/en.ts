@@ -5,7 +5,8 @@ export const en: Strings = {
     subtitle: "You know the roll. You know the threat. Not what comes after.",
     ui: {
         newRun: "Begin the hunt", continueRun: "Continue", rotate: "Turn your device sideways to play",
-        loading: "Lighting the braziers", difficulty: "Difficulty", order: "Acting order", orderHint: "Tap two heroes to swap them",
+        loading: "Lighting the braziers", difficulty: "Difficulty", order: "Acting order", orderHint: "Drag a hero to move them, or tap two to swap",
+        partyHint: "Drag to move, tap two to swap, untick to leave behind", needHero: "At least one hero has to go",
         accessible: "Merciful", standard: "Standard", severe: "Severe",
         accessibleHint: "Kinder cards in every Aftermath deck", standardHint: "A few cards will help you",
         severeHint: "Helpful cards are replaced with harmful ones",
@@ -21,7 +22,7 @@ export const en: Strings = {
         campTitle: "The beast fled wounded", campText: "Each hero places one cube. It stays until the end of the run.",
         campRest: "The party rests: half of lost health returns, fallen heroes stand up, supplies +2.",
         before: "Before", after: "After", nextHunt: "Follow the trail", chooseCubes: "Choose a cube for every hero",
-        victory: "The beast is dead", victoryText: "The abbey is quiet. {rounds} rounds, {alive} of 4 heroes standing.",
+        victory: "The beast is dead", victoryText: "The abbey is quiet. {rounds} rounds, {alive} of {party} heroes standing.",
         defeat: "The hunt is over", defeatText: "The beast walks on. You reached hunt {hunt}, round {round}.",
         damageDone: "Damage", healingDone: "Healing", again: "Hunt again", toMenu: "To the menu",
         restart: "Abandon this run", resume: "Back to the fight", enraged: "Enraged", fallen: "Fallen", you: "you",
@@ -30,7 +31,7 @@ export const en: Strings = {
         wrongPhase: "Not now", badDie: "That die is spent", discardFirst: "Put one die aside first", badAbility: "Not this hero's ability",
         alreadyUsed: "Each ability works once per turn", badTarget: "That hero cannot be chosen", badCards: "Those cards are gone",
         chooseCards: "Choose more cards", treatedAlready: "Supplies can be used once per round", noSupplies: "Not enough supplies",
-        nothingToTreat: "Nothing to treat", badUpgrade: "That cube is not available", chooseAll: "Choose a cube for every hero", badOrder: "Set the order of all four",
+        nothingToTreat: "Nothing to treat", badUpgrade: "That cube is not available", chooseAll: "Choose a cube for every hero", badOrder: "Set the order of the whole party",
     },
     heroes: {
         knight: { name: "Knight", role: "Breaks what could happen", passive: "Highest health in the party." },

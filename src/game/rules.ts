@@ -1,7 +1,7 @@
 /**
  * The combat rules: pure functions over a JSON-serializable GameState.
  *
- *   newRun(seed, difficulty, order)  → first state and its opening events
+ *   newRun(seed, difficulty, order)  → first state and its opening events; heroes missing from `order` stay behind
  *   validate(state, action)          → null when legal, otherwise a reason
  *   apply(state, action)             → a NEW state and the ordered events to animate
  *   forecast(state)                  → what each hero is known to lose this round
@@ -231,7 +231,7 @@ export function newRun(seed: number, difficulty: Difficulty, order: HeroId[]): S
 }
 
 function restBetweenHunts(state: GameState): void {
-    for (const id of HERO_IDS) {
+    for (const id of state.order) {
         const hero = state.heroes[id];
         if (hero.fallen) {
             hero.fallen = false;
@@ -893,17 +893,18 @@ export function validate(state: GameState, action: Action): string | null {
         const heroes = new Set<HeroId>();
         for (const id of action.upgrades) {
             const upgrade = UPGRADE_BY_ID[id];
-            if (!upgrade || upgrade.stage !== stage || heroes.has(upgrade.hero)) {
+            if (!upgrade || upgrade.stage !== stage || heroes.has(upgrade.hero) || !state.order.includes(upgrade.hero)) {
                 return "badUpgrade";
             }
             heroes.add(upgrade.hero);
         }
-        if (heroes.size !== HERO_IDS.length) {
+        if (heroes.size !== state.order.length) {
             return "chooseAll";
         }
-        return new Set(action.order).size === 4 && action.order.every(
-            (h) => HERO_IDS.includes(h)
-        ) ? null : "badOrder";
+        const sameParty = action.order.length === state.order.length && state.order.every(
+            (h) => action.order.includes(h)
+        );
+        return sameParty ? null : "badOrder";
     }
 
     if (state.phase !== "heroes" && state.phase !== "bossReady") {
@@ -919,7 +920,7 @@ export function validate(state: GameState, action: Action): string | null {
             return "treatedAlready";
         }
         const hero = state.heroes[action.target];
-        if (!hero) {
+        if (!hero || !state.order.includes(action.target)) {
             return "badTarget";
         }
         if (hero.fallen) {

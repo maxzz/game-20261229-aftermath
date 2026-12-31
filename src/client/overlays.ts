@@ -1,5 +1,6 @@
 /** Full-screen layers: menu, help, decks, card removal, hero sheet, camp, results. Each builder returns a fresh view. */
 
+import gsap from "gsap";
 import { Container, Graphics, Rectangle, Sprite } from "pixi.js";
 import { BOSS_ACTIONS, CARD_KINDS, CARD_TONE, HERO_IDS } from "../game/data";
 import { abilitiesOf, discardedCards, tiersOf, upgradeChoices } from "../game/rules";
@@ -7,8 +8,9 @@ import type { CardKind, Difficulty, GameState, HeroId, NegativeStatus } from "..
 import { describeTier, rangeText, S, ui } from "../i18n";
 import { abilityCard, fitText, tierRows } from "./abilityCard";
 import { art } from "./assets";
+import { OrderPicker } from "./orderPicker";
 import type { Settings } from "./storage";
-import { clear, COLORS, fitWidth, HERO_COLORS, label, mixColor, panel, view } from "./theme";
+import { COLORS, fitWidth, HERO_COLORS, label, mixColor, panel, view } from "./theme";
 import { backdrop, Button, CardView, plate, TONE_COLORS, type Tooltip } from "./widgets";
 
 /** A framed window centred on the screen. Children are placed in window coordinates. */
@@ -27,52 +29,6 @@ function windowBox(width: number, height: number, title: string, onClose?: () =>
         box.addChild(new Button({ width: 130, height: 46, text: closeText, size: 20, onTap: onClose }).at(w - 100, 46));
     }
     return { root, box, w, h };
-}
-
-/** Four portraits; tapping two of them swaps their places. */
-function orderPicker(order: HeroId[], size: number, onChange: (order: HeroId[]) => void): Container {
-    const row = new Container();
-    let chosen: HeroId | null = null;
-    const draw = () => {
-        clear(row);
-        order.forEach(
-            (id, index) => {
-                const item = new Container();
-                item.x = index * (size + 16);
-                const portrait = new Sprite(art.portraits[id]);
-                portrait.setSize(size);
-                const lit = chosen === id;
-                const frame = new Graphics().rect(0, 0, size, size).stroke({ width: lit ? 5 : 3, color: lit ? COLORS.gold : HERO_COLORS[id] });
-                const badge = new Graphics().circle(13, 13, 14).fill(0x0c0e12);
-                const number = label(String(index + 1), 20, { weight: "800" });
-                number.anchor.set(0.5);
-                number.position.set(13, 13);
-                const name = label(S().heroes[id].name, 19, { font: "head" });
-                fitWidth(name, size + 10);
-                name.anchor.set(0.5, 0);
-                name.position.set(size / 2, size + 4);
-                item.addChild(portrait, frame, badge, number, name);
-                item.eventMode = "static";
-                item.cursor = "pointer";
-                item.on("pointertap", () => {
-                    if (chosen === null || chosen === id) {
-                        chosen = chosen === id ? null : id;
-                    } else {
-                        const other = chosen;
-                        order = order.map(
-                            (h) => (h === id ? other : h === other ? id : h)
-                        );
-                        chosen = null;
-                        onChange(order);
-                    }
-                    draw();
-                });
-                row.addChild(item);
-            }
-        );
-    };
-    draw();
-    return row;
 }
 
 export interface MenuCallbacks {
@@ -122,9 +78,26 @@ export function menuOverlay(settings: Settings, callbacks: MenuCallbacks): Conta
     y += 58;
     add(label(ui(`${settings.difficulty}Hint`), 19, { color: COLORS.muted, shadow: true }), 44 * k);
 
-    add(label(`${ui("order")}. ${ui("orderHint")}`, 19, { color: COLORS.gold, weight: "700", shadow: true }), 32);
+    const orderText = `${ui("order")}. ${ui("partyHint")}.`;
+    const orderHint = label(orderText, 19, { color: COLORS.gold, weight: "700", shadow: true });
+    add(orderHint, 32);
+    const showHint = (text: string, color: number) => {
+        orderHint.text = text;
+        orderHint.style.fill = color;
+    };
     const size = view.compact ? 78 : 104;
-    add(orderPicker(settings.order, size, (order) => callbacks.onSettings({ order }, false)), size + (view.compact ? 40 : 64));
+    const picker = new OrderPicker({
+        order: settings.order, size, onOrder: (order) => callbacks.onSettings({ order }, false),
+        bench: {
+            ids: settings.benched, onChange: (benched) => callbacks.onSettings({ benched }, false),
+            onRefuse: () => {
+                showHint(ui("needHero"), COLORS.ember);
+                gsap.killTweensOf(orderHint);
+                gsap.to(orderHint, { duration: 2.2, onComplete: () => showHint(orderText, COLORS.gold) });
+            },
+        },
+    });
+    add(picker, size + (view.compact ? 40 : 64));
 
     const start = new Button({ width: 330, height: 70, text: ui("newRun"), size: 29, primary: !callbacks.onContinue, onTap: callbacks.onNew });
     if (callbacks.onContinue) {
@@ -339,14 +312,18 @@ export function campOverlay(
     text.position.set(36, 68 * k);
     root.addChild(title, text);
 
+    const party = HERO_IDS.filter(
+        (id) => state.order.includes(id)
+    );
     const gap = 14;
     const columnWidth = (view.w - 60 - gap * 3) / 4;
+    const left = (view.w - party.length * (columnWidth + gap) + gap) / 2;
     const top = (view.compact ? 116 : 142);
     const bottom = view.compact ? 128 : 170;
     const cardHeight = (view.h - top - bottom - 48) / 2 - 8;
-    HERO_IDS.forEach(
+    party.forEach(
         (id, column) => {
-            const x = 30 + column * (columnWidth + gap);
+            const x = left + column * (columnWidth + gap);
             const portrait = new Sprite(art.portraits[id]);
             portrait.setSize(42);
             portrait.position.set(x, top);
@@ -390,18 +367,22 @@ export function campOverlay(
         }
     );
 
-    const size = view.compact ? 72 : 98;
-    const picker = orderPicker(choice.order, size, (order) => (choice.order = order));
-    picker.position.set(30, view.h - bottom + 18);
-    const hint = label(`${ui("order")}.\n${ui("orderHint")}`, 20, { color: COLORS.muted, width: 300 });
-    hint.position.set(30 + 4 * (size + 16) + 12, view.h - bottom + 34);
-    const ready = HERO_IDS.every(
+    // A lone hero has no order to choose.
+    if (party.length > 1) {
+        const size = view.compact ? 72 : 98;
+        const picker = new OrderPicker({ order: choice.order, size, onOrder: (order) => (choice.order = order) });
+        picker.position.set(30, view.h - bottom + 18);
+        const hint = label(`${ui("order")}.\n${ui("orderHint")}.`, 20, { color: COLORS.muted, width: 300 });
+        hint.position.set(30 + OrderPicker.rowWidth(party.length, size) + 28, view.h - bottom + 34);
+        root.addChild(picker, hint);
+    }
+    const ready = party.every(
         (id) => choice.upgrades[id]
     );
     const next = new Button({
         width: 380, height: 76, text: ready ? ui("nextHunt") : ui("chooseCubes"), size: ready ? 29 : 21, primary: ready, onTap: onDone,
     }).setEnabled(ready);
-    root.addChild(picker, hint, next.at(view.w - 224, view.h - bottom + 74));
+    root.addChild(next.at(view.w - 224, view.h - bottom + 74));
     return root;
 }
 
@@ -419,17 +400,18 @@ export function endOverlay(state: GameState, onAgain: () => void, onMenu: () => 
         root.addChild(node);
     };
     add(won ? ui("victory") : ui("defeat"), 88 * k, 70 * k, won ? COLORS.gold : COLORS.blood, true);
-    const alive = HERO_IDS.filter(
+    const party = state.order.length;
+    const alive = state.order.filter(
         (id) => !state.heroes[id].fallen
     ).length;
-    add(won ? ui("victoryText", { rounds: state.totalRounds, alive }) : ui("defeatText", { hunt: state.hunt, round: state.round }),
+    add(won ? ui("victoryText", { rounds: state.totalRounds, alive, party }) : ui("defeatText", { hunt: state.hunt, round: state.round }),
         26, 180 * k, COLORS.parchment);
 
     const size = 150 * k;
     state.order.forEach(
         (id, index) => {
             const hero = state.heroes[id];
-            const x = center + (index - 1.5) * (size + 70);
+            const x = center + (index - (party - 1) / 2) * (size + 70);
             const y = 260 * k;
             const portrait = new Sprite(art.portraits[id]);
             portrait.anchor.set(0.5, 0);

@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { Container, Graphics, Rectangle, Sprite, type Ticker } from "pixi.js";
-import { HERO_IDS } from "../game/data";
 import { burdenOf, forecast, preyOf, type Forecast } from "../game/rules";
 import type { GameState, HeroId, HeroState } from "../game/types";
 import { describeIntent, S, ui } from "../i18n";
@@ -327,8 +326,8 @@ export class Stage extends Container {
     /** `predict` shows the known losses of this round inside the health bars. */
     sync(state: GameState, predict: boolean, animate = true): void {
         const predictions = predict ? forecast(state) : null;
-        for (const id of HERO_IDS) {
-            this.stand(id).sync(state, predictions?.[id] ?? null, animate);
+        for (const stand of this.stands.values()) {
+            stand.sync(state, predictions?.[stand.id] ?? null, animate);
         }
 
         const { boss } = state;

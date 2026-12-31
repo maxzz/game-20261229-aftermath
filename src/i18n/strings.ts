@@ -5,7 +5,7 @@ export type StatusId =
     | "stagger" | "openings" | "fury" | "disabled";
 
 export type UiKey =
-    | "newRun" | "continueRun" | "rotate" | "loading" | "difficulty" | "order" | "orderHint"
+    | "newRun" | "continueRun" | "rotate" | "loading" | "difficulty" | "order" | "orderHint" | "partyHint" | "needHero"
     | "accessible" | "standard" | "severe" | "accessibleHint" | "standardHint" | "severeHint"
     | "hunt" | "round" | "intent" | "followThrough" | "disabled" | "decks" | "supplies" | "help" | "menu" | "sound"
     | "language" | "speed" | "faceBoss" | "faceBossHint" | "chooseDie" | "chooseAbility" | "chooseTarget" | "chooseTreat"
