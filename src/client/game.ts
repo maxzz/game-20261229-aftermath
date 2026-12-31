@@ -5,6 +5,7 @@ import { Container, type Application } from "pixi.js";
 import { applyEdit, type Edit } from "../debug/edits";
 import type { DebugHost } from "../debug/install";
 import { inBattle, screenOf, stateFor, withDiscards, type ScreenId, type WindowId } from "../debug/screens";
+import { partyOf } from "../game/party";
 import { abilitiesOf, activeHeroId, apply, discardedCards, legalTargets, mustDiscard, negativeStatuses, newRun, readyDice, tierIndexFor, tiersOf, validate } from "../game/rules";
 import type { AbilityId, Action, GameState, HeroId, Tier } from "../game/types";
 import { errorText, setLang, ui } from "../i18n";
@@ -70,8 +71,8 @@ export class Game {
             settled, screen: this.overlayWindow ?? screenOf(settled),
             edit: (change) => this.whenIdle(() => this.edit(change)),
             goTo: (screen, restart) => this.whenIdle(() => {
-                const { difficulty, order } = this.settings;
-                this.openScreen(stateFor(screen, this.state, { seed: newSeed(), difficulty, order }, restart), screen);
+                const start = { seed: newSeed(), difficulty: this.settings.difficulty, order: partyOf(this.settings) };
+                this.openScreen(stateFor(screen, this.state, start, restart), screen);
             }),
             restore: (state, screen) => this.openScreen(state, screen),
         };
@@ -236,8 +237,6 @@ export class Game {
         if (change.lang) {
             setLang(change.lang);
             this.requestLayout();
-        } else if (change.order && !this.state) {
-            this.buildStage();
         }
         if (rebuild && this.overlayBuilder) {
             this.showOverlay(this.overlayBuilder, this.overlayClosable, this.overlayWindow);
@@ -297,7 +296,7 @@ export class Game {
 
     private async startRun(): Promise<void> {
         this.closeOverlay();
-        const { state, events } = newRun(newSeed(), this.settings.difficulty, this.settings.order);
+        const { state, events } = newRun(newSeed(), this.settings.difficulty, partyOf(this.settings));
         this.state = events[0]!.state;
         this.layout();
         await this.playStep(state, events);

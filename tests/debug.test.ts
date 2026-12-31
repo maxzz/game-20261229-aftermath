@@ -89,6 +89,17 @@ describe("screens", () => {
         expect(readyDice(state.heroes[activeHeroId(state)!])).toHaveLength(2);
     });
 
+    it("opens every screen with a smaller party", () => {
+        const pair: RunStart = { ...START, order: ["cleric", "rogue"] };
+        for (const id of all) {
+            const state = stateFor(id, null, pair);
+            if (state) {
+                expect(state.order, id).toEqual(pair.order);
+            }
+        }
+        expect(stateFor("battle:3", null, pair)!.upgrades).toHaveLength(4);
+    });
+
     it("keeps the fight that is going on unless it is restarted", () => {
         const state = edited(battle(), setBossHealth(50));
         expect(stateFor("battle:1", state, START)).toBe(state);

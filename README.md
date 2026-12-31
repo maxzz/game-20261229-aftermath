@@ -8,10 +8,12 @@ A single-player tactical dice game in the browser. TypeScript, PixiJS 8, GSAP 3.
 |---|---|
 | `src/game/data.ts` | Every balance number: health, abilities, tiers, upgrades, decks, difficulty |
 | `src/game/rules.ts` | The rules as pure functions. No PixiJS, no GSAP, no DOM |
+| `src/game/party.ts` | Who goes on a run and in which order |
 | `src/i18n/` | All visible text, English and Russian. Ability text is generated from the same data the rules use |
 | `src/client/stage.ts` | The arena, characters, health plates and boss intent |
 | `src/client/commandPanel.ts` | Dice and abilities at the bottom of the screen |
 | `src/client/overlays.ts` | Menu, help, decks, camp, results |
+| `src/client/orderPicker.ts` | The row of hero portraits: dragging, swapping and the checkboxes |
 | `src/client/director.ts` | How each event is animated |
 | `src/client/fx.ts`, `actor.ts`, `die.ts` | Effects, character animation, 3D dice |
 | `src/client/audio.ts` | Synthesized sound effects and music playback |

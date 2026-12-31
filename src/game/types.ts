@@ -140,8 +140,10 @@ export interface GameState {
     round: number;
     totalRounds: number;
     phase: Phase;
+    /** The heroes taking part in this run, in acting order. */
     order: HeroId[];
     turn: number;
+    /** All four heroes. One who stayed behind is here too, untouched, but not in `order`. */
     heroes: Record<HeroId, HeroState>;
     boss: BossState;
     decks: Record<BossActionId, Deck>;

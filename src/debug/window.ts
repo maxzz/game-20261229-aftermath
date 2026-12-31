@@ -181,7 +181,7 @@ export class DebugWindow {
 
     private heroCells(id: HeroId): Child[] {
         const { name } = en.heroes[id];
-        const playing = (state: GameState) => inBattle(state) || state.phase === "upgrades";
+        const playing = (state: GameState) => (inBattle(state) || state.phase === "upgrades") && state.order.includes(id);
         const standing = (state: GameState) => playing(state) && !state.heroes[id].fallen;
         const status = (key: "bleed" | "regen" | "poised") => this.number({
             label: `${name}: ${en.statuses[key].name}`, min: 0, max: MAX_STATUS, enabled: standing,

@@ -168,8 +168,8 @@ describe("information", () => {
 });
 
 describe("whole runs", () => {
-    function randomPlay(seed: number): GameState {
-        let { state } = newRun(seed, "severe", HERO_IDS);
+    function randomPlay(seed: number, party = HERO_IDS): GameState {
+        let { state } = newRun(seed, "severe", party);
         let noise = seed;
         const pick = <T>(items: T[]): T => {
             noise = (Math.imul(noise, 1103515245) + 12345) & 0x7fffffff;
@@ -181,9 +181,9 @@ describe("whole runs", () => {
             if (state.phase === "upgrades") {
                 const stage = state.hunt as 1 | 2;
                 action = {
-                    type: "nextHunt", upgrades: HERO_IDS.map(
+                    type: "nextHunt", upgrades: party.map(
                         (h) => pick(upgradeChoices(stage, h)).id
-                    ), order: HERO_IDS
+                    ), order: party
                 };
             } else if (!active) {
                 action = { type: "faceBoss" };
@@ -234,6 +234,42 @@ describe("whole runs", () => {
                 expect(randomPlay(seed)).toEqual(end);
             }
         }
+    });
+
+    it("ends with any smaller party and never touches a hero who stayed behind", () => {
+        for (let mask = 1; mask < 15; mask++) {
+            const party = HERO_IDS.filter(
+                (_, i) => mask & (1 << i)
+            );
+            const fresh = newRun(1, "severe", party).state.heroes;
+            for (let seed = 1; seed <= 5; seed++) {
+                const end = randomPlay(seed, party);
+                expect(["victory", "defeat"]).toContain(end.phase);
+                expect(end.order).toEqual(party);
+                for (const id of HERO_IDS) {
+                    if (!party.includes(id)) {
+                        expect(end.heroes[id]).toEqual(fresh[id]);
+                    }
+                }
+            }
+        }
+    });
+
+    it("asks for a cube and a place only for heroes in the party", () => {
+        const { state } = newRun(3, "standard", ["rogue", "knight"]);
+        state.phase = "upgrades";
+        const next = (upgrades: string[], order: HeroId[]) => validate(state, { type: "nextHunt", upgrades, order });
+        expect(next(["knight-0-1", "rogue-0-1"], ["knight", "rogue"])).toBeNull();
+        expect(next(["knight-0-1"], ["knight", "rogue"])).toBe("chooseAll");
+        expect(next(["knight-0-1", "witch-0-1"], ["knight", "rogue"])).toBe("badUpgrade");
+        expect(next(["knight-0-1", "rogue-0-1"], ["knight", "witch"])).toBe("badOrder");
+        expect(next(["knight-0-1", "rogue-0-1"], ["knight", "rogue", "witch"])).toBe("badOrder");
+    });
+
+    it("gives no supplies to a hero who stayed behind", () => {
+        const { state } = newRun(3, "standard", ["rogue", "knight"]);
+        state.heroes.witch.bleed = 3;
+        expect(validate(state, { type: "treat", target: "witch" })).toBe("badTarget");
     });
 
     it("does not change the state it was given", () => {

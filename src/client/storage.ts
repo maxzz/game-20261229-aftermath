@@ -1,16 +1,16 @@
 /** Settings and the current run, kept in the browser. */
 
 import type { ScreenId } from "../debug/screens";
-import { HERO_IDS } from "../game/data";
-import type { Difficulty, GameState, HeroId } from "../game/types";
+import { repairParty, type PartyChoice } from "../game/party";
+import type { Difficulty, GameState } from "../game/types";
 import type { Lang } from "../i18n";
 
-export interface Settings {
+/** Includes the party chosen on the start screen: the acting order and who stays behind. */
+export interface Settings extends PartyChoice {
     lang: Lang;
     sound: boolean;
     speed: 1 | 2;
     difficulty: Difficulty;
-    order: HeroId[];
     seenHelp: boolean;
 }
 
@@ -44,11 +44,12 @@ function remove(key: string): void {
 }
 
 export function loadSettings(): Settings {
-    const defaults: Settings = {
+    const defaults: Omit<Settings, keyof PartyChoice> = {
         lang: navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en",
-        sound: true, speed: 1, difficulty: "standard", order: [...HERO_IDS], seenHelp: false,
+        sound: true, speed: 1, difficulty: "standard", seenHelp: false,
     };
-    return { ...defaults, ...read<Partial<Settings>>(SETTINGS_KEY) };
+    const stored = read<Partial<Settings>>(SETTINGS_KEY) ?? {};
+    return { ...defaults, ...stored, ...repairParty(stored) };
 }
 
 export const saveSettings = (settings: Settings): void => write(SETTINGS_KEY, settings);
