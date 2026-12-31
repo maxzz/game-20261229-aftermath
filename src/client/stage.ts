@@ -129,6 +129,9 @@ export class HeroStand {
                     die = new DieView(data.value, 19, { color: HERO_COLORS[this.id], digit: 0xffffff });
                     this.dice.set(data.id, die);
                     this.above.addChild(die);
+                } else if (die.value !== data.value) {
+                    // Only the debug window changes a die that already lies on the table.
+                    void die.roll(data.value, 0.4);
                 }
                 die.x = start + index * step;
                 die.alpha = data.state === "spent" ? 0.28 : 1;
