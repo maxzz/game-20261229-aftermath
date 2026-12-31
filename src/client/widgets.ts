@@ -1,7 +1,7 @@
 /** Reusable interface pieces: buttons, health bars, status icons, tooltips, small cards. */
 
 import gsap from "gsap";
-import { Container, Graphics, Rectangle, Sprite, type Text, type Texture } from "pixi.js";
+import { Container, Graphics, Rectangle, Sprite, type FederatedPointerEvent, type Text, type Texture } from "pixi.js";
 import { CARD_TONE } from "../game/data";
 import type { CardKind } from "../game/types";
 import { S } from "../i18n";
@@ -199,9 +199,13 @@ export class Tooltip extends Container {
         this.eventMode = "none";
     }
 
-    bind(target: Container, content: () => { title: string; text: string; }): void {
+    /** With `mouseOnly`, touching the target never opens the box. */
+    bind(target: Container, content: () => { title: string; text: string; }, mouseOnly = false): void {
         target.eventMode = "static";
-        const show = () => {
+        const show = (event: FederatedPointerEvent) => {
+            if (mouseOnly && event.pointerType !== "mouse") {
+                return;
+            }
             if (target.destroyed) {
                 return;
             }
@@ -210,7 +214,9 @@ export class Tooltip extends Container {
             this.show(title, text, this.parent!.toLocal({ x: bounds.x + bounds.width / 2, y: bounds.y }), bounds.height / view.scale);
         };
         target.on("pointerover", show);
-        target.on("pointerdown", show);
+        if (!mouseOnly) {
+            target.on("pointerdown", show);
+        }
         target.on("pointerout", () => this.hide());
         target.on("pointerup", (event) => event.pointerType !== "mouse" && gsap.delayedCall(1.8, () => this.hide()));
         target.on("destroyed", () => this.hide());

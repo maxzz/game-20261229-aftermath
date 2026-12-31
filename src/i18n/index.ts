@@ -3,7 +3,7 @@ import { bossHitDamage } from "../game/rules";
 import type { BossActionId, GameState, Tier } from "../game/types";
 import { en } from "./en";
 import { ru } from "./ru";
-import type { ErrorKey, Strings, UiKey } from "./strings";
+import type { ErrorKey, StatusId, Strings, UiKey } from "./strings";
 
 // ── Language ──────────────────────────────────────────────────────────────────
 
@@ -40,6 +40,27 @@ export function describeTier(tier: Tier): string {
     return tier.effects.map(
         (e) => S().effect(e)
     ).join(" ");
+}
+
+export interface StatusMention {
+    id: StatusId;
+    start: number;
+    end: number;
+}
+
+/** Every status named in a text of the active language, as whole words, in reading order. */
+export function findStatuses(text: string): StatusMention[] {
+    const ids = new Map<string, StatusId>();
+    for (const [id, { name, forms = [] }] of Object.entries(S().statuses)) {
+        for (const word of [name, ...forms]) {
+            ids.set(word, id as StatusId);
+        }
+    }
+    // \b only knows Latin letters, so the word edges are spelled out.
+    const pattern = new RegExp(`(?<!\\p{L})(?:${[...ids.keys()].join("|")})(?!\\p{L})`, "gu");
+    return [...text.matchAll(pattern)].map(
+        (match) => ({ id: ids.get(match[0])!, start: match.index, end: match.index + match[0].length })
+    );
 }
 
 export const rangeText = (tier: Tier): string => `${tier.min}–${tier.max}`;

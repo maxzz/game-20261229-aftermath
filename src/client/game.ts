@@ -105,7 +105,7 @@ export class Game {
     }
 
     private buildPanel(): void {
-        this.panel = new CommandPanel({
+        this.panel = new CommandPanel(this.tooltip, {
             onDie: (id) => this.chooseDie(id),
             onAbility: (ability) => this.chooseAbility(ability),
             onFaceBoss: () => void this.act({ type: "faceBoss" }),
