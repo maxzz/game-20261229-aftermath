@@ -27,6 +27,7 @@
     },
     "include": [
         "src/client",
+        "src/debug",
         "src/game",
         "src/i18n",
         "tests"

@@ -15,6 +15,7 @@ A single-player tactical dice game in the browser. TypeScript, PixiJS 8, GSAP 3.
 | `src/client/director.ts` | How each event is animated |
 | `src/client/fx.ts`, `actor.ts`, `die.ts` | Effects, character animation, 3D dice |
 | `src/client/audio.ts` | Synthesized sound effects and music playback |
+| `src/debug/` | Debug mode: the secret keys, the window, the screens it opens and the edits it makes |
 | `src/prompts/` | Prompts, models and settings behind the generated images, animations, music and cover |
 | `public/assets/` | Finished sprite sheets, icons, background and music |
 | `design/start-frames/` | First and last frame given to the animation prompts |
@@ -32,3 +33,9 @@ You need [Bun](https://bun.sh) 1.3 or newer. No accounts or keys.
 `dist` is a plain static site and can be hosted anywhere. `bun run preview` serves that build locally.
 
 In the browser console `dice.debug.state` shows the current game state.
+
+## Debug mode
+
+Press Ctrl+Alt+H three times within 10 seconds. A Debug button appears; it opens a window that shows and changes the heroes, the beast and the round, and opens any screen of the game. The same keys switch debug mode off.
+
+While it is on, the current screen and state are kept in local storage under `dice-aftermath.debug` and come back after a reload. A change made during an animation rushes the animation to its end first.

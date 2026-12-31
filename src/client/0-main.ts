@@ -1,5 +1,6 @@
 import gsap from "gsap";
 import { Application } from "pixi.js";
+import { installDebug } from "../debug/install";
 import { ui, setLang } from "../i18n";
 import { loadArt, loadFonts } from "./assets";
 import { Game } from "./game";
@@ -33,6 +34,7 @@ async function start(): Promise<void> {
     // Long frames must not make animations jump to their end.
     gsap.ticker.lagSmoothing(200, 33);
     window.dice = new Game(app);
+    installDebug(window.dice);
     boot.remove();
 }
 

@@ -2,6 +2,9 @@
 
 import gsap from "gsap";
 import { Container, type Application } from "pixi.js";
+import { applyEdit, type Edit } from "../debug/edits";
+import type { DebugHost } from "../debug/install";
+import { inBattle, screenOf, stateFor, withDiscards, type ScreenId, type WindowId } from "../debug/screens";
 import { abilitiesOf, activeHeroId, apply, discardedCards, legalTargets, mustDiscard, negativeStatuses, newRun, readyDice, tierIndexFor, tiersOf, validate } from "../game/rules";
 import type { AbilityId, Action, GameState, HeroId, Tier } from "../game/types";
 import { errorText, setLang, ui } from "../i18n";
@@ -16,15 +19,22 @@ import { Button, Tooltip } from "./widgets";
 
 type Targeting = { legal: HeroId[]; pick: (hero: HeroId) => void; prompt: string; };
 
+const newSeed = (): number => crypto.getRandomValues(new Int32Array(1))[0]!;
+
 export class Game {
     private readonly settings: Settings = loadSettings();
     private state: GameState | null = null;
+    /** Where the running animation will end. */
+    private nextState: GameState | null = null;
     private busy = false;
+    /** Debug changes waiting for the running animation. */
+    private readonly waiting: (() => void)[] = [];
     private selectedDie: number | null = null;
     private targeting: Targeting | null = null;
     private relayoutPending = false;
     private overlayBuilder: (() => Container) | null = null;
     private overlayClosable = false;
+    private overlayWindow: WindowId | null = null;
 
     private readonly root = new Container();
     private readonly stageLayer = new Container();
@@ -52,9 +62,19 @@ export class Game {
         this.showMenu();
     }
 
-    /** Read access for debugging from the browser console and for automated play. */
-    get debug(): { state: GameState | null; busy: boolean; act: (action: Action) => Promise<void>; } {
-        return { state: this.state, busy: this.busy, act: (action) => this.act(action) };
+    /** For the browser console, automated play and the debug window. */
+    get debug(): DebugHost & { state: GameState | null; busy: boolean; act: (action: Action) => Promise<void>; } {
+        const settled = this.nextState ?? this.state;
+        return {
+            state: this.state, busy: this.busy, act: (action) => this.act(action),
+            settled, screen: this.overlayWindow ?? screenOf(settled),
+            edit: (change) => this.whenIdle(() => this.edit(change)),
+            goTo: (screen, restart) => this.whenIdle(() => {
+                const { difficulty, order } = this.settings;
+                this.openScreen(stateFor(screen, this.state, { seed: newSeed(), difficulty, order }, restart), screen);
+            }),
+            restore: (state, screen) => this.openScreen(state, screen),
+        };
     }
 
     // ── Layout ───────────────────────────────────────────────────────────────
@@ -83,7 +103,7 @@ export class Game {
         }
         this.setTargeting(null);
         if (this.overlayBuilder) {
-            this.showOverlay(this.overlayBuilder, this.overlayClosable);
+            this.showOverlay(this.overlayBuilder, this.overlayClosable, this.overlayWindow);
         }
         this.refresh();
     }
@@ -92,7 +112,7 @@ export class Game {
         this.stage?.destroy();
         const state = this.state ?? newRun(1, "standard", this.settings.order).state;
         this.stage = new Stage(state, this.tooltip, {
-            onHero: (hero) => !this.busy && this.showOverlay(() => overlays.heroOverlay(this.state!, hero, () => this.closeOverlay())),
+            onHero: (hero) => !this.busy && this.showHero(hero),
             onSupplies: () => this.startTreatment(),
             onDecks: () => this.toggleDecks(),
             onHelp: () => this.showHelp(),
@@ -113,7 +133,7 @@ export class Game {
             onPortrait: () => {
                 const hero = this.state && activeHeroId(this.state);
                 if (hero) {
-                    this.showOverlay(() => overlays.heroOverlay(this.state!, hero, () => this.closeOverlay()));
+                    this.showHero(hero);
                 }
             },
         });
@@ -178,11 +198,12 @@ export class Game {
 
     // ── Overlays ─────────────────────────────────────────────────────────────
 
-    private showOverlay(build: () => Container, closable = true): void {
+    private showOverlay(build: () => Container, closable = true, window: WindowId | null = null): void {
         this.tooltip.hide();
         clear(this.overlayLayer);
         this.overlayBuilder = build;
         this.overlayClosable = closable;
+        this.overlayWindow = window;
         this.overlayLayer.addChild(build());
         this.showBattleUi(closable);
     }
@@ -191,6 +212,7 @@ export class Game {
         this.tooltip.hide();
         clear(this.overlayLayer);
         this.overlayBuilder = null;
+        this.overlayWindow = null;
         this.showBattleUi(true);
     }
 
@@ -218,7 +240,7 @@ export class Game {
             this.buildStage();
         }
         if (rebuild && this.overlayBuilder) {
-            this.showOverlay(this.overlayBuilder, this.overlayClosable);
+            this.showOverlay(this.overlayBuilder, this.overlayClosable, this.overlayWindow);
         }
     }
 
@@ -242,7 +264,8 @@ export class Game {
     private showHelp(): void {
         const previous = this.overlayBuilder;
         const closable = this.overlayClosable;
-        this.showOverlay(() => overlays.helpOverlay(() => (previous ? this.showOverlay(previous, closable) : this.closeOverlay())));
+        const window = this.overlayWindow;
+        this.showOverlay(() => overlays.helpOverlay(() => (previous ? this.showOverlay(previous, closable, window) : this.closeOverlay())), true, "help");
     }
 
     private showPause(): void {
@@ -257,21 +280,24 @@ export class Game {
                 clearRun();
                 this.showMenu();
             },
-        }));
+        }), true, "pause");
     }
 
     private toggleDecks(): void {
         if (this.state) {
-            this.showOverlay(() => overlays.decksOverlay(this.state!, () => this.closeOverlay()));
+            this.showOverlay(() => overlays.decksOverlay(this.state!, () => this.closeOverlay()), true, "decks");
         }
+    }
+
+    private showHero(hero: HeroId): void {
+        this.showOverlay(() => overlays.heroOverlay(this.state!, hero, () => this.closeOverlay()), true, `hero:${hero}`);
     }
 
     // ── Run flow ─────────────────────────────────────────────────────────────
 
     private async startRun(): Promise<void> {
         this.closeOverlay();
-        const seed = crypto.getRandomValues(new Int32Array(1))[0]!;
-        const { state, events } = newRun(seed, this.settings.difficulty, this.settings.order);
+        const { state, events } = newRun(newSeed(), this.settings.difficulty, this.settings.order);
         this.state = events[0]!.state;
         this.layout();
         await this.playStep(state, events);
@@ -316,18 +342,21 @@ export class Game {
         }
         gsap.globalTimeline.timeScale(this.settings.speed);
         this.busy = true;
+        this.nextState = state;
         this.panel?.sync(this.state!, this.selectedDie, true);
         clear(this.promptLayer);
         try {
             await this.director.play(events);
         } finally {
             this.state = state;
+            this.nextState = null;
             this.busy = false;
         }
         if (this.relayoutPending) {
             this.layout();
         }
         this.afterStep();
+        this.runWaiting();
     }
 
     private afterStep(): void {
@@ -335,11 +364,11 @@ export class Game {
         const state = this.state!;
         if (state.phase === "upgrades") {
             const choice = { upgrades: {} as Partial<Record<HeroId, string>>, order: [...state.order] };
-            const build = (): Container => overlays.campOverlay(state, this.tooltip, choice, () => this.showOverlay(build, false),
+            const build = (): Container => overlays.campOverlay(this.state!, this.tooltip, choice, () => this.showOverlay(build, false),
                 () => void this.act({ type: "nextHunt", upgrades: Object.values(choice.upgrades), order: choice.order }));
             this.showOverlay(build, false);
         } else if (state.phase === "victory" || state.phase === "defeat") {
-            this.showOverlay(() => overlays.endOverlay(state, () => void this.startRun(), () => this.showMenu()), false);
+            this.showOverlay(() => overlays.endOverlay(this.state!, () => void this.startRun(), () => this.showMenu()), false);
         }
     }
 
@@ -405,7 +434,7 @@ export class Game {
             this.showOverlay(() => overlays.removeCardsOverlay(state, removal.n, (cards) => {
                 this.closeOverlay();
                 void this.act({ ...base, cards });
-            }, () => this.closeOverlay()));
+            }, () => this.closeOverlay()), true, "removeCards");
             return;
         }
         if (tier.target === "none") {
@@ -428,7 +457,7 @@ export class Game {
             this.showOverlay(() => overlays.statusOverlay(statuses, (status) => {
                 this.closeOverlay();
                 void this.act({ ...base, target, status });
-            }, () => this.closeOverlay()));
+            }, () => this.closeOverlay()), true, "status");
             return;
         }
         void this.act({ ...base, target });
@@ -455,6 +484,96 @@ export class Game {
         this.targeting = targeting;
         this.stage.setTargets(targeting?.legal ?? null, targeting?.pick);
         this.drawPrompt();
+    }
+
+    // ── Debug mode ───────────────────────────────────────────────────────────
+
+    /** An animation in progress ends in a known state, so it is rushed through before a debug change applies. */
+    private whenIdle(change: () => void): void {
+        this.waiting.push(change);
+        if (this.busy) {
+            gsap.globalTimeline.timeScale(20);
+        } else {
+            this.runWaiting();
+        }
+    }
+
+    private runWaiting(): void {
+        if (this.waiting.length > 0) {
+            gsap.globalTimeline.timeScale(this.settings.speed);
+        }
+        // A change may start an animation of its own; the rest then waits for that one.
+        while (!this.busy && this.waiting.length > 0) {
+            this.waiting.shift()!();
+        }
+    }
+
+    private edit(change: Edit): void {
+        if (!this.state) {
+            return;
+        }
+        const { state, events } = applyEdit(this.state, change);
+        this.setTargeting(null);
+        if (events.length > 0) {
+            this.closeOverlay();
+            void this.playStep(state, events);
+            return;
+        }
+        this.state = state;
+        this.keepRun(state);
+        for (const { id, actor } of this.stage.stands.values()) {
+            if (actor.down && !state.heroes[id].fallen) {
+                actor.rise();
+            } else if (!actor.down && state.heroes[id].fallen) {
+                actor.snap(true, -1);
+            }
+        }
+        this.refresh();
+        if (this.overlayBuilder) {
+            this.showOverlay(this.overlayBuilder, this.overlayClosable, this.overlayWindow);
+        }
+    }
+
+    /** Shows a screen without playing its way there. `state` has to fit the screen, see `stateFor`. */
+    private openScreen(state: GameState | null, screen: ScreenId): void {
+        if (state) {
+            this.closeOverlay();
+            this.setTargeting(null);
+            if (state !== this.state) {
+                this.state = state;
+                this.layout();
+            }
+            // A beaten beast has already left the arena.
+            this.stage.boss.visible = state.boss.hp > 0;
+            this.afterStep();
+            // Last, so a state that cannot be shown never replaces the saved run.
+            this.keepRun(state);
+        } else {
+            this.showMenu();
+        }
+
+        if (screen === "help") {
+            this.showHelp();
+        } else if (screen === "pause") {
+            this.showPause();
+        } else if (screen === "decks") {
+            this.toggleDecks();
+        } else if (screen === "removeCards") {
+            const close = () => this.closeOverlay();
+            this.showOverlay(() => overlays.removeCardsOverlay(withDiscards(this.state!), 2, close, close), true, screen);
+        } else if (screen === "status") {
+            const close = () => this.closeOverlay();
+            this.showOverlay(() => overlays.statusOverlay(["bleed", "impaired", "exposed"], close, close), true, screen);
+        } else if (screen.startsWith("hero:")) {
+            this.showHero(screen.slice(5) as HeroId);
+        }
+    }
+
+    /** End screens opened from the debug window leave the saved run alone, so it can still be continued. */
+    private keepRun(state: GameState): void {
+        if (inBattle(state) || state.phase === "upgrades") {
+            saveRun(state);
+        }
     }
 
     // ── Keyboard (physical keys, so any layout works) ────────────────────────

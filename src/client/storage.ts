@@ -1,5 +1,6 @@
 /** Settings and the current run, kept in the browser. */
 
+import type { ScreenId } from "../debug/screens";
 import { HERO_IDS } from "../game/data";
 import type { Difficulty, GameState, HeroId } from "../game/types";
 import type { Lang } from "../i18n";
@@ -15,6 +16,7 @@ export interface Settings {
 
 const SETTINGS_KEY = "dice-aftermath.settings";
 const RUN_KEY = "dice-aftermath.run";
+const DEBUG_KEY = "dice-aftermath.debug";
 
 function read<T>(key: string): T | null {
     try {
@@ -30,6 +32,14 @@ function write(key: string, value: unknown): void {
         localStorage.setItem(key, JSON.stringify(value));
     } catch {
         // Private windows may refuse storage; the game still works without saving.
+    }
+}
+
+function remove(key: string): void {
+    try {
+        localStorage.removeItem(key);
+    } catch {
+        // Nothing was stored.
     }
 }
 
@@ -49,11 +59,23 @@ export function loadRun(): GameState | null {
 }
 
 export const saveRun = (state: GameState): void => write(RUN_KEY, state);
+export const clearRun = (): void => remove(RUN_KEY);
 
-export function clearRun(): void {
-    try {
-        localStorage.removeItem(RUN_KEY);
-    } catch {
-        // Nothing was stored.
-    }
+/** Debug mode is on for as long as this is stored. */
+export interface DebugSave {
+    version: 1;
+    /** Whether the debug window is open, and where it was dragged to. */
+    open: boolean;
+    at: { x: number; y: number; } | null;
+    /** What was on screen; `state` is null on the start screen. */
+    screen: ScreenId;
+    state: GameState | null;
 }
+
+export function loadDebug(): DebugSave | null {
+    const save = read<DebugSave>(DEBUG_KEY);
+    return save?.version === 1 && (save.state === null || save.state?.version === 1) ? save : null;
+}
+
+export const saveDebug = (save: DebugSave): void => write(DEBUG_KEY, save);
+export const clearDebug = (): void => remove(DEBUG_KEY);
