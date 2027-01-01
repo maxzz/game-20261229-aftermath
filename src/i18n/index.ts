@@ -1,5 +1,4 @@
-import { BOSS } from "../game/data";
-import { bossHitDamage } from "../game/rules";
+import { bossActions, bossHitDamage } from "../game/rules";
 import type { BossActionId, GameState, Tier } from "../game/types";
 import { en } from "./en";
 import { ru } from "./ru";
@@ -65,14 +64,15 @@ export function findStatuses(text: string): StatusMention[] {
 
 export const rangeText = (tier: Tier): string => `${tier.min}–${tier.max}`;
 
-/** Boss action text with the real numbers, after Fury and Stagger. */
+/** Boss action text with the real numbers: for this party, after Fury and Stagger. */
 export function describeIntent(state: GameState, action: BossActionId): { main: string; rider: string; } {
     const hit = (base: number) => bossHitDamage(state, base);
+    const { charge, rend, roar } = bossActions(state);
 
     const numbers = {
-        charge: { all: hit(BOSS.charge.damageAll), bleed: BOSS.charge.bleedAll, trample: hit(BOSS.charge.trample) },
-        rend: { prey: hit(BOSS.rend.damagePrey), bleed: BOSS.rend.bleedPrey, others: hit(BOSS.rend.damageOthers) },
-        roar: { all: hit(BOSS.roar.damageAll), frenzy: BOSS.roar.frenzy },
+        charge: { all: hit(charge.damageAll), bleed: charge.bleedAll, trample: hit(charge.trample) },
+        rend: { prey: hit(rend.damagePrey), bleed: rend.bleedPrey, others: hit(rend.damageOthers) },
+        roar: { all: hit(roar.damageAll), frenzy: roar.frenzy },
     }[action] as Record<string, number>;
 
     return { main: S().actionText[action](numbers), rider: S().riderText[action](numbers) };

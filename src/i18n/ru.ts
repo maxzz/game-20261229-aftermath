@@ -1,7 +1,9 @@
 import type { Strings } from "./strings";
 
+const isOne = (n: number) => n % 10 === 1 && n % 100 !== 11;
 /** "1 урон", "2 урона", "5 урона". */
-const damage = (n = 0) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "урон" : "урона"}`;
+const damage = (n = 0) => `${n} ${isOne(n) ? "урон" : "урона"}`;
+const bleed = (n = 0) => `${n} ${isOne(n) ? "Кровотечение" : "Кровотечения"}`;
 
 export const ru: Strings = {
     title: "Dice: Aftermath",
@@ -11,8 +13,9 @@ export const ru: Strings = {
         loading: "Разжигаем жаровни", difficulty: "Сложность", order: "Порядок ходов", orderHint: "Перетащите героя или выберите двух, чтобы поменять их",
         partyHint: "Перетащите, поменяйте двоих или снимите галочку", needHero: "Нужен хотя бы один герой",
         accessible: "Милосердная", standard: "Обычная", severe: "Суровая",
-        accessibleHint: "Больше добрых карт в колодах последствий", standardHint: "Несколько карт вам помогут",
-        severeHint: "Добрые карты заменены вредными",
+        accessibleHint: "Больше добрых карт, у зверя меньше здоровья", standardHint: "Несколько карт вам помогут",
+        severeHint: "Добрые карты заменены вредными, у зверя больше здоровья",
+        beastFits: "Сила зверя подстроена под ваш отряд", aloneHint: "У одинокого героя вдвое больше здоровья, а зверь слабее",
         hunt: "Охота {n} из 3", round: "Раунд {n}", intent: "Намерение", followThrough: "Довершение", disabled: "Сорвано в этом раунде",
         decks: "Колоды", supplies: "Припасы", help: "Как играть", menu: "Меню", sound: "Звук", language: "English", speed: "Скорость",
         faceBoss: "Встретить зверя", faceBossHint: "Последний шанс залечить раны",
@@ -71,8 +74,8 @@ export const ru: Strings = {
         roar: { name: "Жуткий рёв", rider: "Неистовство" },
     },
     actionText: {
-        charge: (n) => `${damage(n.all)} и ${n.bleed} Кровотечения каждому герою`,
-        rend: (n) => `${damage(n.prey)} и ${n.bleed} Кровотечения тому, у кого больше Кровотечения; ${n.others} остальным`,
+        charge: (n) => `${damage(n.all)} и ${bleed(n.bleed)} каждому герою`,
+        rend: (n) => `${damage(n.prey)} и ${bleed(n.bleed)} тому, у кого больше Кровотечения; ${n.others} остальным`,
         roar: (n) => `${damage(n.all)} каждому герою, все получают Уязвимость`,
     },
     riderText: {

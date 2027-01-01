@@ -4,6 +4,8 @@ export type HeroId = "knight" | "witch" | "rogue" | "cleric";
 export type NegativeStatus = "bleed" | "impaired" | "exposed";
 export type BossActionId = "charge" | "rend" | "roar";
 export type Difficulty = "accessible" | "standard" | "severe";
+/** How many heroes take part in a run. */
+export type PartySize = 1 | 2 | 3 | 4;
 
 export type AbilityId =
     | "shieldBash" | "battleExperience" | "disarm" | "crushingBlow" | "holdFast"
