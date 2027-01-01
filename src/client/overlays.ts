@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import { Container, Graphics, Rectangle, Sprite } from "pixi.js";
 import { BOSS_ACTIONS, CARD_KINDS, CARD_TONE, HERO_IDS } from "../game/data";
+import { partyOf } from "../game/party";
 import { abilitiesOf, discardedCards, tiersOf, upgradeChoices } from "../game/rules";
 import type { CardKind, Difficulty, GameState, HeroId, NegativeStatus } from "../game/types";
 import { describeTier, rangeText, S, ui } from "../i18n";
@@ -76,7 +77,11 @@ export function menuOverlay(settings: Settings, callbacks: MenuCallbacks): Conta
         }
     );
     y += 58;
-    add(label(ui(`${settings.difficulty}Hint`), 19, { color: COLORS.muted, shadow: true }), 44 * k);
+    add(label(ui(`${settings.difficulty}Hint`), 19, { color: COLORS.muted, shadow: true }), 26);
+    // Every difficulty is the same challenge for any party, and this line says why.
+    const scaleText = (party: HeroId[]) => ui(party.length === 1 ? "aloneHint" : "beastFits");
+    const scaleHint = label(scaleText(partyOf(settings)), 19, { color: COLORS.muted, shadow: true });
+    add(scaleHint, 44 * k);
 
     const orderText = `${ui("order")}. ${ui("partyHint")}.`;
     const orderHint = label(orderText, 19, { color: COLORS.gold, weight: "700", shadow: true });
@@ -89,7 +94,10 @@ export function menuOverlay(settings: Settings, callbacks: MenuCallbacks): Conta
     const picker = new OrderPicker({
         order: settings.order, size, onOrder: (order) => callbacks.onSettings({ order }, false),
         bench: {
-            ids: settings.benched, onChange: (benched) => callbacks.onSettings({ benched }, false),
+            ids: settings.benched, onChange: (benched) => {
+                callbacks.onSettings({ benched }, false);
+                scaleHint.text = scaleText(partyOf(settings));
+            },
             onRefuse: () => {
                 showHint(ui("needHero"), COLORS.ember);
                 gsap.killTweensOf(orderHint);

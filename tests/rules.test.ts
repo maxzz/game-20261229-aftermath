@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ABILITIES, BOSS, HERO_IDS, RULES, UPGRADES } from "../src/game/data";
 import {
     abilitiesOf, activeHeroId, apply, burdenOf, discardedCards, forecast, legalTargets, mustDiscard, newRun,
-    readyDice, tierIndexFor, tiersOf, upgradeChoices, validate,
+    outcome, readyDice, tierIndexFor, tiersOf, upgradeChoices, validate,
 } from "../src/game/rules";
 import type { AbilityId, Action, GameState, HeroId } from "../src/game/types";
 
@@ -234,6 +234,21 @@ describe("whole runs", () => {
                 expect(randomPlay(seed)).toEqual(end);
             }
         }
+    });
+
+    it("looks ahead to exactly the state an action leads to", () => {
+        let state = newRun(8, "standard", HERO_IDS).state;
+        for (const ability of ["shieldBash", "holdFast", "bloodletting", "coagulation", "offHandStrike", "expose"] as const) {
+            const die = readyDice(state.heroes[activeHeroId(state)!])[0]!;
+            const action: Action = { type: "useAbility", dieId: die.id, ability };
+            const before = structuredClone(state);
+            const next = apply(state, action).state;
+            expect(outcome(state, action), ability).toEqual(next);
+            expect(state).toEqual(before);
+            state = next;
+        }
+        state.phase = "bossReady";
+        expect(outcome(state, { type: "faceBoss" })).toEqual(apply(state, { type: "faceBoss" }).state);
     });
 
     it("ends with any smaller party and never touches a hero who stayed behind", () => {

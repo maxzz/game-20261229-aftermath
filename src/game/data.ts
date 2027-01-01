@@ -1,4 +1,4 @@
-import type { AbilityDef, AbilityId, BossActionId, CardKind, Difficulty, HeroId, Tier, UpgradeDef, } from "./types";
+import type { AbilityDef, AbilityId, BossActionId, CardKind, Difficulty, HeroId, PartySize, Tier, UpgradeDef, } from "./types";
 
 /** Every balance number in the game lives in this file. */
 
@@ -45,6 +45,26 @@ export const BOSS = {
     roar: { damageAll: 5, frenzy: 2 },
 };
 
+/** Fewer heroes meet a beast that hits less hard. A hero who goes alone is also tougher, or the fight would be over in two rounds. */
+export const PARTY_SCALE: Record<PartySize, { hits: number; heroHp: number; }> = {
+    1: { hits: 0.5, heroHp: 2 },
+    2: { hits: 0.7, heroHp: 1 },
+    3: { hits: 0.9, heroHp: 1 },
+    4: { hits: 1, heroHp: 1 },
+};
+
+/**
+ * The health of the beast for every party, as a share of `HUNTS`. Measured, not derived: what a hero is worth depends
+ * on who stands beside them. `pnpm balance fit` finds these numbers again after any other number has changed.
+ */
+export const PARTY_HEALTH: Record<string, number> = {
+    "knight": 0.167, "witch": 0.135, "rogue": 0.191, "cleric": 0.09,
+    "knight witch": 0.268, "knight rogue": 0.329, "knight cleric": 0.325,
+    "witch rogue": 0.229, "witch cleric": 0.178, "rogue cleric": 0.255,
+    "knight witch rogue": 0.451, "knight witch cleric": 0.597, "knight rogue cleric": 0.59, "witch rogue cleric": 0.344,
+    "knight witch rogue cleric": 1,
+};
+
 /** The boss draws its next intent from this bag; the bag is refilled when empty. */
 export const INTENT_BAG: BossActionId[] = ["charge", "rend", "charge", "roar", "rend"];
 
@@ -58,7 +78,10 @@ export const BASE_DECKS: Record<BossActionId, DeckList> = {
 
 // ── Difficulty ──────────────────────────────────────────────────────────────────
 
-/** Difficulty changes deck composition and nothing else. */
+/** The health of the beast, compared with the standard difficulty. */
+export const DIFFICULTY_HEALTH: Record<Difficulty, number> = { accessible: 0.9, standard: 1, severe: 1.1 };
+
+/** Besides health, difficulty changes the composition of the decks and nothing else. */
 export const DIFFICULTY_CHANGES: Record<Difficulty, Record<BossActionId, DeckList>> = {
     accessible: {
         charge: { narrowEscape: 2, crushed: 1 },

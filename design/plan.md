@@ -61,16 +61,31 @@ gives a known roll and asks for an answer to a partially known threat.
 | Fallen heroes | Do not act or draw. The run is lost when all four have fallen. |
 | Between hunts | Statuses clear, half of missing health returns, fallen heroes return at 40%, +2 supplies. |
 | Upgrades | After hunts one and two each hero commits one of two cubes (one per specialization). Permanent for the run. |
-| Difficulty | Changes deck composition only. |
+| Difficulty | Changes deck composition and the health of the beast: 90%, 100% and 110%. |
+| Party size | One to four heroes. The beast hits less hard at a smaller party, and its health is set for each of the 15 parties. A hero who goes alone has double health. |
 | Equipment | Deferred; it is not in the prototype table of section 11. |
 
 ## Balance check
-Automated runs of the rules, standard difficulty, 8 runs per policy, after the last tuning:
-| Policy | Result |
-|---|---|
-| Plans two actions ahead and weighs health, statuses and decks | wins every run; 5, 6 and 7 rounds per hunt |
-| Takes the most damage every time | loses every run, in hunt 1 or 2 |
-Random play lost every run in an earlier tuning pass. These are scripted policies, not players: human difficulty still needs playtesting.
+A difficulty should be the same challenge for any party, so the beast is measured against the heroes who come.
+`pnpm balance` lets a bot play whole runs with the real rules. Share of runs won, 400 runs per party and difficulty,
+default acting order, as Merciful / Standard / Severe:
+
+| Heroes | Beginner | Average | Expert |
+|---|---|---|---|
+| 1 | 71 / 47 / 20% | 93 / 74 / 43% | 100 / 97 / 83% |
+| 2 | 66 / 34 / 9% | 94 / 75 / 40% | 99 / 96 / 79% |
+| 3 | 60 / 20 / 3% | 96 / 78 / 36% | 99 / 97 / 81% |
+| 4 | 48 / 10 / 2% | 97 / 76 / 36% | 100 / 99 / 80% |
+
+- All three players judge a position the same way. The expert plans the whole round without mistakes, the average player
+  plans one hero at a time and misjudges a little, the beginner misjudges a lot.
+- Before this, not one run was won with one or two heroes, and the expert won 9 / 5 / 1% with three. With four, the expert won 92% on Severe.
+- Health is set per party, not per head: at equal size, what is fair for one party is up to twice what is fair for another, mostly because of the Knight's Stagger.
+- The acting order moves the average player on Standard between 54% and 80% with four heroes. The default order is near the top.
+- Fights are shorter than planned for a lone Rogue and for Witch and Rogue (2-4 rounds), longer for Knight and Cleric together (up to 15).
+- After changing any other number, run `pnpm balance fit` and copy the result to `PARTY_HEALTH`.
+
+These are scripted policies, not players: human difficulty still needs playtesting.
 
 ## Verbs
 Assign (strong: every ability answers differently), transfer, exploit, disrupt, reveal, remove, treat, order.

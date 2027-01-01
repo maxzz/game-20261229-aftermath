@@ -11,12 +11,12 @@
  */
 
 import {
-    ABILITIES, ABILITY_BY_ID, BASE_DECKS, BOSS, BOSS_ACTIONS, CARD_NUMBERS, DIFFICULTY_CHANGES, ENRAGE_CARDS,
-    HERO_IDS, HERO_MAX_HP, HUNTS, INTENT_BAG, RULES, UPGRADE_BY_ID, UPGRADES,
+    ABILITIES, ABILITY_BY_ID, BASE_DECKS, BOSS, BOSS_ACTIONS, CARD_NUMBERS, DIFFICULTY_CHANGES, DIFFICULTY_HEALTH, ENRAGE_CARDS,
+    HERO_IDS, HERO_MAX_HP, HUNTS, INTENT_BAG, PARTY_HEALTH, PARTY_SCALE, RULES, UPGRADE_BY_ID, UPGRADES,
 } from "./data";
 import type {
     AbilityDef, AbilityId, Action, BossActionId, Card, CardKind, Deck, Die, Difficulty, Effect, GameEvent,
-    GameEventBody, GameState, HeroId, HeroState, NegativeStatus, ScaleSource, Tier,
+    GameEventBody, GameState, HeroId, HeroState, NegativeStatus, PartySize, ScaleSource, Tier,
 } from "./types";
 
 export interface Step {
@@ -172,6 +172,26 @@ export function bossHitDamage(state: GameState, base: number): number {
     return Math.max(0, base + state.boss.fury - Math.min(state.boss.stagger, RULES.maxStaggerReduction));
 }
 
+/** The numbers of the boss actions against a party of this size, before Fury and Stagger. */
+export function bossActions({ order }: Pick<GameState, "order">): typeof BOSS {
+    const { hits } = PARTY_SCALE[order.length as PartySize];
+    const { charge, rend, roar } = BOSS;
+    const scale = (n: number) => Math.round(n * hits);
+    return {
+        charge: { damageAll: scale(charge.damageAll), bleedAll: scale(charge.bleedAll), trample: scale(charge.trample) },
+        rend: { damagePrey: scale(rend.damagePrey), bleedPrey: scale(rend.bleedPrey), damageOthers: scale(rend.damageOthers) },
+        roar: { damageAll: scale(roar.damageAll), frenzy: roar.frenzy },
+    };
+}
+
+/** The health of the beast in a hunt: made for this party and this difficulty. */
+export function bossMaxHp({ order, difficulty }: Pick<GameState, "order" | "difficulty">, hunt: 1 | 2 | 3): number {
+    const party = HERO_IDS.filter(
+        (id) => order.includes(id)
+    ).join(" ");
+    return Math.round(HUNTS[hunt].bossHp * PARTY_HEALTH[party]! * DIFFICULTY_HEALTH[difficulty]);
+}
+
 export function upgradeChoices(stage: 1 | 2, hero: HeroId) {
     return UPGRADES.filter(
         (u) => u.stage === stage && u.hero === hero
@@ -180,9 +200,10 @@ export function upgradeChoices(stage: 1 | 2, hero: HeroId) {
 
 // ── Starting a run and a hunt ───────────────────────────────────────────────
 
-function newHero(id: HeroId): HeroState {
+function newHero(id: HeroId, partySize: PartySize): HeroState {
+    const maxHp = Math.round(HERO_MAX_HP[id] * PARTY_SCALE[partySize].heroHp);
     return {
-        id, hp: HERO_MAX_HP[id], maxHp: HERO_MAX_HP[id], bleed: 0, regen: 0, impaired: false, exposed: false,
+        id, hp: maxHp, maxHp, bleed: 0, regen: 0, impaired: false, exposed: false,
         focus: false, poised: 0, fallen: false, dice: [], usedAbilities: [], damageDealt: 0, healingDone: 0,
     };
 }
@@ -203,8 +224,9 @@ function startHunt(turn: Turn, hunt: 1 | 2 | 3): void {
     state.hunt = hunt;
     state.round = 0;
     state.bag = [];
+    const maxHp = bossMaxHp(state, hunt);
     state.boss = {
-        hp: HUNTS[hunt].bossHp, maxHp: HUNTS[hunt].bossHp, bleed: 0, stagger: 0, openings: 0,
+        hp: maxHp, maxHp, bleed: 0, stagger: 0, openings: 0,
         fury: HUNTS[hunt].fury, enraged: false,
     };
     for (const action of BOSS_ACTIONS) {
@@ -216,10 +238,11 @@ function startHunt(turn: Turn, hunt: 1 | 2 | 3): void {
 
 export function newRun(seed: number, difficulty: Difficulty, order: HeroId[]): Step {
     const emptyDeck = (): Deck => ({ draw: [], discard: [], removed: [] });
+    const hero = (id: HeroId) => newHero(id, order.length as PartySize);
     const state: GameState = {
         version: 1, rng: seed | 0, nextUid: 1, difficulty, hunt: 1, round: 0, totalRounds: 0, phase: "heroes",
         order: [...order], turn: 0,
-        heroes: { knight: newHero("knight"), witch: newHero("witch"), rogue: newHero("rogue"), cleric: newHero("cleric") },
+        heroes: { knight: hero("knight"), witch: hero("witch"), rogue: hero("rogue"), cleric: hero("cleric") },
         boss: { hp: 1, maxHp: 1, bleed: 0, stagger: 0, openings: 0, fury: 0, enraged: false },
         decks: { charge: emptyDeck(), rend: emptyDeck(), roar: emptyDeck() },
         bag: [], intent: { action: "charge", disabled: false }, fates: [], hitsThisRound: 0,
@@ -706,31 +729,32 @@ function bossActs(turn: Turn): void {
     const { state } = turn;
     const { action, disabled } = state.intent;
     const prey = action === "rend" ? preyOf(state) : null;
+    const { charge, rend, roar } = bossActions(state);
     turn.emit({ type: "bossAct", action, prey });
 
     if (action === "charge") {
         for (const hero of aliveHeroes(state)) {
-            bossHits(turn, hero, BOSS.charge.damageAll, "boss");
+            bossHits(turn, hero, charge.damageAll, "boss");
         }
         for (const hero of aliveHeroes(state)) {
-            addHeroStatus(turn, hero, "bleed", BOSS.charge.bleedAll);
+            addHeroStatus(turn, hero, "bleed", charge.bleedAll);
         }
         const weakest = aliveHeroes(state).sort(
             (a, b) => a.hp - b.hp
         )[0] ?? null;
         turn.emit({ type: "rider", action, hero: weakest?.id ?? null, disabled });
         if (!disabled && weakest) {
-            bossHits(turn, weakest, BOSS.charge.trample, "rider");
+            bossHits(turn, weakest, charge.trample, "rider");
         }
     }
 
     if (action === "rend" && prey) {
         const hunted = state.heroes[prey];
-        bossHits(turn, hunted, BOSS.rend.damagePrey, "boss");
-        addHeroStatus(turn, hunted, "bleed", BOSS.rend.bleedPrey);
+        bossHits(turn, hunted, rend.damagePrey, "boss");
+        addHeroStatus(turn, hunted, "bleed", rend.bleedPrey);
         for (const hero of aliveHeroes(state)) {
             if (hero !== hunted) {
-                bossHits(turn, hero, BOSS.rend.damageOthers, "boss");
+                bossHits(turn, hero, rend.damageOthers, "boss");
             }
         }
         turn.emit({ type: "rider", action, hero: prey, disabled });
@@ -745,14 +769,14 @@ function bossActs(turn: Turn): void {
 
     if (action === "roar") {
         for (const hero of aliveHeroes(state)) {
-            bossHits(turn, hero, BOSS.roar.damageAll, "boss");
+            bossHits(turn, hero, roar.damageAll, "boss");
         }
         for (const hero of aliveHeroes(state)) {
             addHeroStatus(turn, hero, "exposed", 1);
         }
         turn.emit({ type: "rider", action, hero: null, disabled });
         if (!disabled) {
-            addBossStatus(turn, "fury", BOSS.roar.frenzy);
+            addBossStatus(turn, "fury", roar.frenzy);
         }
     }
 
@@ -1006,12 +1030,41 @@ function useAbility(turn: Turn, action: Extract<Action, { type: "useAbility"; }>
 }
 
 export function apply(previous: GameState, action: Action): Step {
-    const problem = validate(previous, action);
+    const turn = new Turn(structuredClone(previous));
+    perform(turn, action);
+    return { state: turn.state, events: turn.events };
+}
+
+/** The state `apply` would return, without the events. Fast enough to look ahead over thousands of moves. */
+export function outcome(previous: GameState, action: Action): GameState {
+    const turn = new Turn(copy(previous), true);
+    perform(turn, action);
+    return turn.state;
+}
+
+/** A deep copy of plain JSON data; on a state this small it is much faster than structuredClone. */
+function copy<T>(value: T): T {
+    if (Array.isArray(value)) {
+        return value.map(
+            (item) => copy(item)
+        ) as T;
+    }
+    if (typeof value !== "object" || value === null) {
+        return value;
+    }
+    const result: Record<string, unknown> = {};
+    for (const key in value) {
+        result[key] = copy(value[key]);
+    }
+    return result as T;
+}
+
+function perform(turn: Turn, action: Action): void {
+    const { state } = turn;
+    const problem = validate(state, action);
     if (problem) {
         throw new Error(`illegal action: ${problem}`);
     }
-    const state = structuredClone(previous);
-    const turn = new Turn(state);
 
     switch (action.type) {
         case "discardDie": {
@@ -1067,7 +1120,6 @@ export function apply(previous: GameState, action: Action): Step {
             break;
         }
     }
-    return { state, events: turn.events };
 }
 
 export interface Forecast {

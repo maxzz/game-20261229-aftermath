@@ -17,6 +17,7 @@
         "build": "tsc --noEmit && vite build",
         "preview": "vite preview",
         "test": "vitest run",
+        "balance": "node tools/balance.mjs",
         "to-npm": "pnpm build && gh-pages -d dist"
     }
 }
